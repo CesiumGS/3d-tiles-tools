@@ -47,7 +47,7 @@ export class TilesetOperations {
   /**
    * Performs the `merge` command line operation.
    *
-   * @param tilesetSourceName - The tileset source name
+   * @param tilesetSourceNames - The tileset source names
    * @param tilesetTargetName - The tileset target name
    * @param overwrite - Whether the target should be overwritten if
    * it already exists
