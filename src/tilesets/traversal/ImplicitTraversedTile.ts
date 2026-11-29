@@ -341,10 +341,14 @@ export class ImplicitTraversedTile implements TraversedTile {
     const subtreeInfo = this._subtreeModel.subtreeInfo;
     const contentAvailabilityInfos = subtreeInfo.contentAvailabilityInfos;
     const tileIndex = this._localCoordinate.toIndex();
-    for (const contentAvailabilityInfo of contentAvailabilityInfos) {
+    const n = contentAvailabilityInfos.length;
+    for (let i = 0; i < n; i++) {
+      const contentAvailabilityInfo = contentAvailabilityInfos[i];
       const available = contentAvailabilityInfo.isAvailable(tileIndex);
       if (available) {
-        const templateUri = this._root.asRawTile().content?.uri;
+        const rawRootTile = this._root.asRawTile();
+        const contentUris = Tiles.getContentUris(rawRootTile);
+        const templateUri = contentUris[i];
         if (defined(templateUri)) {
           const contentUri = ImplicitTilings.substituteTemplateUri(
             this._implicitTiling.subdivisionScheme,
