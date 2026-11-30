@@ -12,7 +12,7 @@ const OUTPUT_BASE_DIRECTORY =
   SPECS_DATA_BASE_DIRECTORY + "/output/implicitToExplicit/";
 const overwrite = true;
 
-fdescribe("TilesetImplicitToExplicitConverter", function () {
+describe("TilesetImplicitToExplicitConverter", function () {
   afterEach(function () {
     SpecHelpers.forceDeleteDirectory(
       SPECS_DATA_BASE_DIRECTORY + "/output/implicitToExplicit"
