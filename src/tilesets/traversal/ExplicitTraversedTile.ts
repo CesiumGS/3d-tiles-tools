@@ -13,6 +13,9 @@ import { MetadataSemanticOverrides } from "./MetadataSemanticOverrides";
 
 import { Tiles } from "../tilesets/Tiles";
 
+import { Loggers } from "../../base";
+const logger = Loggers.get("explicitTraversedTile");
+
 /**
  * An implementation of a `TraversedTile` that reflects a tile
  * that actually appears as a JSON representation in the tileset.
@@ -62,6 +65,18 @@ export class ExplicitTraversedTile implements TraversedTile {
    * implicit tileset (e.g. the subtree files).
    */
   private readonly _resourceResolver;
+
+  /**
+   * Workaround for the tilers issue behind
+   * https://github.com/CesiumGS/cesium/issues/13195 :
+   *
+   * This indicates whether this tile has encountered an invalid
+   * combination of it being an implicit tileset root (meaning
+   * that its tile has an 'implicitTiling') and its tile
+   * containing 'metadata', and the corresponding error message
+   * was logged.
+   */
+  private _implicitRootMetadataWarningLogged = false;
 
   /**
    * Convenience function to create the root tile for a tile
@@ -168,12 +183,25 @@ export class ExplicitTraversedTile implements TraversedTile {
     };
     Tiles.setContents(finalTile, this.getFinalContents());
 
+    // Apply the semantic-based overrides from the metadata to
+    // the final tile. If the tile is an implicit tileset root,
+    // then it may not contain metadata. If it does, print a
+    // warning (once).
     const schema = this._schema;
     if (schema) {
-      MetadataSemanticOverrides.applyExplicitTileMetadataSemanticOverrides(
-        finalTile,
-        schema
-      );
+      if (finalTile.metadata && finalTile.implicitTiling) {
+        if (!this._implicitRootMetadataWarningLogged) {
+          logger.warn(
+            "The root tile of an implicit tileset may not contain metadata - ignoring"
+          );
+          this._implicitRootMetadataWarningLogged = true;
+        }
+      } else {
+        MetadataSemanticOverrides.applyExplicitTileMetadataSemanticOverrides(
+          finalTile,
+          schema
+        );
+      }
     }
     return finalTile;
   }
