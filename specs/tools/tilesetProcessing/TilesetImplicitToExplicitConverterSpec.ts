@@ -82,4 +82,105 @@ describe("TilesetImplicitToExplicitConverter", function () {
     ];
     expect(actualContentUris).toEqual(expectedContentUris);
   });
+
+  it("converts implicitMetadata into the explicit representation, retaining the metadata", async function () {
+    const testDirectoryName = "implicitMetadata";
+    const input = INPUT_BASE_DIRECTORY + testDirectoryName;
+    const output = OUTPUT_BASE_DIRECTORY + testDirectoryName;
+
+    await TilesetOperations.implicitToExplicit(input, output, overwrite);
+
+    // Ensure that the single 'tileset.json' contains the
+    // proper content URIs
+    const tilesetJsonBuffer = fs.readFileSync(
+      Paths.join(output, "tileset.json")
+    );
+    const tileset = JSON.parse(tilesetJsonBuffer.toString());
+    const actualContentUris = await SpecHelpers.collectExplicitContentUris(
+      tileset.root
+    );
+    actualContentUris.sort();
+
+    // All contents are in level 1.
+    // Content (0, 1) and (1, 0) are available
+    const expectedContentUris = [
+      "content/content_1__0_1.glb",
+      "content/content_1__1_0.glb",
+    ];
+    expect(actualContentUris).toEqual(expectedContentUris);
+
+    // A helper function for epsilon-equality for number arrays with jasmine
+    function expectArraysCloseTo(actual: number[], expected: number[]) {
+      expect(actual.length).toBe(expected.length);
+      const precision = 5;
+      actual.forEach((val, i) => {
+        expect(val)
+          .withContext(`at index ${i}`)
+          .toBeCloseTo(expected[i], precision);
+      });
+    }
+    const implicitRoot = tileset.root.children[0];
+    const implicitChild0 = implicitRoot.children[0];
+    const implicitChild1 = implicitRoot.children[1];
+
+    // Extract the metadata from the implicit root, and compare
+    // it to the metadata that is stored in the binary subtree
+    const actualRoot = {
+      examplePropertyA: implicitRoot.metadata.properties.examplePropertyA,
+      examplePropertyB: implicitRoot.metadata.properties.examplePropertyB,
+    };
+    const expectedRoot = {
+      examplePropertyA: 1.2,
+      examplePropertyB: [
+        0.5, -0.5, 0.0, 0.5, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.1,
+      ],
+    };
+    expect(actualRoot.examplePropertyA).toBeCloseTo(
+      expectedRoot.examplePropertyA
+    );
+    expectArraysCloseTo(
+      actualRoot.examplePropertyB,
+      expectedRoot.examplePropertyB
+    );
+
+    // Extract the metadata from the implicit child 0, and compare
+    // it to the metadata that is stored in the binary subtree
+    const actualChild0 = {
+      examplePropertyA: implicitChild0.metadata.properties.examplePropertyA,
+      examplePropertyB: implicitChild0.metadata.properties.examplePropertyB,
+    };
+    const expectedChild0 = {
+      examplePropertyA: 2.3,
+      examplePropertyB: [
+        0.75, -0.25, 0.0, 0.25, 0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.2,
+      ],
+    };
+    expect(actualChild0.examplePropertyA).toBeCloseTo(
+      expectedChild0.examplePropertyA
+    );
+    expectArraysCloseTo(
+      actualChild0.examplePropertyB,
+      expectedChild0.examplePropertyB
+    );
+
+    // Extract the metadata from the implicit child 1, and compare
+    // it to the metadata that is stored in the binary subtree
+    const actualChild1 = {
+      examplePropertyA: implicitChild1.metadata.properties.examplePropertyA,
+      examplePropertyB: implicitChild1.metadata.properties.examplePropertyB,
+    };
+    const expectedChild1 = {
+      examplePropertyA: 3.4,
+      examplePropertyB: [
+        0.25, -0.75, 0.0, 0.25, 0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.3,
+      ],
+    };
+    expect(actualChild1.examplePropertyA).toBeCloseTo(
+      expectedChild1.examplePropertyA
+    );
+    expectArraysCloseTo(
+      actualChild1.examplePropertyB,
+      expectedChild1.examplePropertyB
+    );
+  });
 });
