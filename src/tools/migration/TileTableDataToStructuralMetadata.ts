@@ -111,6 +111,7 @@ export class TileTableDataToStructuralMetadata {
     // Create the `PropertyTableModel` that will provide the `PropertyModel`
     // instances (i.e. columns) for each property
     const batchTablePropertyTableModel = BatchTablePropertyTableModels.create(
+      className,
       batchTable,
       batchTableBinary,
       externalProperties,
@@ -238,6 +239,7 @@ export class TileTableDataToStructuralMetadata {
     // Create the `PropertyTableModel` that will provide the `PropertyModel`
     // instances (i.e. columns) for each property
     const batchTablePropertyTableModel = BatchTablePropertyTableModels.create(
+      className,
       batchTable,
       batchTableBinary,
       {},

@@ -15,7 +15,7 @@ export interface PropertyTableModel {
    * row of the table with the given index.
    *
    * @param index - The index (i.e. the table row)
-   * @returns The `MetdataEntityModel`
+   * @returns The `MetadataEntityModel`
    * @throws MetadataError If the index is out of range
    */
   getMetadataEntityModel(index: number): MetadataEntityModel;

@@ -19,6 +19,11 @@ import { TableMetadataEntityModel } from "./TableMetadataEntityModel";
  */
 export class DefaultPropertyTableModel implements PropertyTableModel {
   /**
+   * The name of the class that the properties in this table conform to
+   */
+  private readonly className: string;
+
+  /**
    * The number of rows of the table
    */
   private readonly numRows: number;
@@ -41,9 +46,11 @@ export class DefaultPropertyTableModel implements PropertyTableModel {
   /**
    * Creates a new instance.
    *
+   * @param className - The name of the class that the data conforms to
    * @param numRows - The number of rows
    */
-  constructor(numRows: number) {
+  constructor(className: string, numRows: number) {
+    this.className = className;
     this.numRows = numRows;
   }
 
@@ -87,6 +94,7 @@ export class DefaultPropertyTableModel implements PropertyTableModel {
     const semanticToPropertyId = {};
     const enumValueValueNames = {};
     const metadataEntityModel = new TableMetadataEntityModel(
+      this.className,
       this,
       index,
       semanticToPropertyId,

@@ -2,7 +2,7 @@ import { defined } from "../../base";
 import { ResourceResolver } from "../../base";
 import { TreeCoordinates } from "../../base";
 
-import { Tileset } from "../../structure";
+import { MetadataEntity, Tileset } from "../../structure";
 import { Tile } from "../../structure";
 import { Content } from "../../structure";
 import { TileImplicitTiling } from "../../structure";
@@ -18,6 +18,7 @@ import { BoundingVolumeDerivation } from "./cesium/BoundingVolumeDerivation";
 import { MetadataSemanticOverrides } from "./MetadataSemanticOverrides";
 
 import { Tiles } from "../tilesets/Tiles";
+import { SubtreeMetadataModel } from "./SubtreeMetadataModel";
 
 /**
  * An implementation of a `TraversedTile` that represents a tile
@@ -166,8 +167,52 @@ export class ImplicitTraversedTile implements TraversedTile {
         tileIndex,
         subtreeMetadataModel
       );
+
+      tile.metadata = ImplicitTraversedTile.extractImplicitMetadata(
+        tileIndex,
+        subtreeMetadataModel
+      );
     }
+
     return tile;
+  }
+
+  /**
+   * Extract a 'MetadataEntity' from the subtree metadata for the
+   * specified tile.
+   *
+   * @param tileIndex - The index of the tile
+   * @param subtreeMetadataModel The subtree metadata model
+   * @returns The metadata entity, or undefined
+   */
+  private static extractImplicitMetadata(
+    tileIndex: number,
+    subtreeMetadataModel: SubtreeMetadataModel
+  ): MetadataEntity | undefined {
+    if (
+      !subtreeMetadataModel.tileMetadataModel ||
+      !subtreeMetadataModel.tileIndexMapping
+    ) {
+      return undefined;
+    }
+    const metadataIndex = subtreeMetadataModel.tileIndexMapping[tileIndex];
+    const tileMetadataModel = subtreeMetadataModel.tileMetadataModel;
+    const metadataEntityModel =
+      tileMetadataModel.getMetadataEntityModel(metadataIndex);
+    const className = metadataEntityModel.getClassName();
+    const propertyNames = tileMetadataModel.getPropertyNames();
+    const properties: { [key: string]: any } = {};
+    const metadata: MetadataEntity = {
+      class: className,
+      properties: properties,
+    };
+    for (const propertyName of propertyNames) {
+      const propertyValue = metadataEntityModel.getPropertyValue(propertyName);
+      properties[propertyName] = propertyValue;
+    }
+    console.log("Extracted metadata entity for tile ", tileIndex);
+    console.log("Result: ", metadata);
+    return metadata;
   }
 
   /** {@inheritDoc TraversedTile.path} */
