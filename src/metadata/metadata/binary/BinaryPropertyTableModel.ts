@@ -74,7 +74,9 @@ export class BinaryPropertyTableModel implements PropertyTableModel {
     const binaryMetadata = binaryPropertyTable.binaryMetadata;
     const binaryEnumInfo = binaryMetadata.binaryEnumInfo;
     const enumValueValueNames = binaryEnumInfo.enumValueValueNames;
+    const className = propertyTable.class;
     const metadataEntityModel = new TableMetadataEntityModel(
+      className,
       this,
       index,
       semanticToPropertyId,

@@ -311,6 +311,11 @@ function parseToolArgs(a: string[]) {
         },
       }
     )
+    .command(
+      "implicitToExplicit",
+      "Converts an implicit tileset into an explicit one",
+      { i: inputStringDefinition, o: outputStringDefinition }
+    )
     .command("pipeline", "Execute a pipeline that is provided as a JSON file", {
       i: inputStringDefinition,
     })
@@ -599,6 +604,8 @@ async function runCommand(command: string, toolArgs: any, optionArgs: any) {
     await ToolsMain.mergeJson(inputs, output, force);
   } else if (command === "mergeJson3tz") {
     await ToolsMain.mergeJson3tz(inputs, output, force);
+  } else if (command === "implicitToExplicit") {
+    await ToolsMain.implicitToExplicit(input, output, force);
   } else if (command === "pipeline") {
     await ToolsMain.pipeline(input, force);
   } else if (command === "analyze") {

@@ -14,18 +14,26 @@ import { MetadataError } from "./MetadataError";
  * @internal
  */
 export class DefaultMetadataEntityModel implements MetadataEntityModel {
+  private readonly className: string;
   private readonly metadataClass: MetadataClass;
   private readonly json: any;
   private readonly semanticToPropertyId: { [key: string]: string };
 
   constructor(
+    className: string,
     metadataClass: MetadataClass,
     semanticToPropertyId: { [key: string]: string },
     json: any
   ) {
+    this.className = className;
     this.metadataClass = metadataClass;
     this.semanticToPropertyId = semanticToPropertyId;
     this.json = json;
+  }
+
+  /** {@inheritDoc MetadataEntityModel.getClassName} */
+  getClassName(): string {
+    return this.className;
   }
 
   /** {@inheritDoc MetadataEntityModel.getPropertyValue} */

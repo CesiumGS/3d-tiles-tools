@@ -7,6 +7,17 @@
  */
 export interface MetadataEntityModel {
   /**
+   * Returns the name/ID of the class that this entity conforms to.
+   *
+   * Note that this is not the `metadataClass.name`. It is the key
+   * in the `schema.classes` dictionary that contains the metadata
+   * classes.
+   *
+   * @returns The class name
+   */
+  getClassName(): string;
+
+  /**
    * Obtains the value of the metadata property with the given name/ID.
    *
    * This will return the final, actual value of the property, based

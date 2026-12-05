@@ -18,6 +18,7 @@ export class BatchTablePropertyTableModels {
   /**
    * Creates a `PropertyTableModel` for the given batch table data.
    *
+   * @param className - The name of the class that the data conforms to
    * @param table - The table
    * @param binary - The binary data
    * @param externalProperties - External properties, i.e. property model
@@ -33,12 +34,16 @@ export class BatchTablePropertyTableModels {
    * been a BatchTableBinaryBodyReference nor an array
    */
   static create(
+    className: string,
     table: { [key: string]: any },
     binary: Buffer,
     externalProperties: { [key: string]: PropertyModel },
     numRows: number
   ): PropertyTableModel {
-    const propertyTableModel = new DefaultPropertyTableModel(numRows);
+    const propertyTableModel = new DefaultPropertyTableModel(
+      className,
+      numRows
+    );
     const properties = Object.keys(table);
     for (const propertyName of properties) {
       if (propertyName === "extensions" || propertyName === "extras") {
