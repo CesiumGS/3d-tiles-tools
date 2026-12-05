@@ -210,8 +210,6 @@ export class ImplicitTraversedTile implements TraversedTile {
       const propertyValue = metadataEntityModel.getPropertyValue(propertyName);
       properties[propertyName] = propertyValue;
     }
-    console.log("Extracted metadata entity for tile ", tileIndex);
-    console.log("Result: ", metadata);
     return metadata;
   }
 
