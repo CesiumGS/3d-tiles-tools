@@ -197,10 +197,10 @@ export class TilesetUpgrader {
    * method, and `close` on the source and `end` on the target
    * after calling this method.
    *
-   * @param tilesetSourceName - The tileset source name
+   * @param tilesetSource - The tileset source
    * @param tilesetSourceJsonFileName - The name of the top-level
    * tileset JSON file in the source
-   * @param tilesetTargetName - The tileset target name
+   * @param tilesetTarget - The tileset target
    * @param tilesetTargetJsonFileName - The name of the top-level
    * tileset JSON file in the target
    * @returns A promise that resolves when the process is finished

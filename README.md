@@ -96,6 +96,12 @@ Example:
 npx 3d-tiles-tools mergeJson3tz -i ./example/tilesetA.3tz -i ./example/tilesetB.3tz -o ./example/tileset.json
 ```
 
+#### implicitToExplicit
+
+Convert a tileset that uses [implicit tiling](https://github.com/CesiumGS/3d-tiles/tree/main/specification/ImplicitTiling) into a tileset with an explicit tile hierarchy.
+```
+npx 3d-tiles-tools implicitToExplicit -i ./specs/data/implicitToExplicit/multipleImplicit/tileset.json -o ./output/multipleImplicit-explicit/tileset.json
+```
 
 #### upgrade
 

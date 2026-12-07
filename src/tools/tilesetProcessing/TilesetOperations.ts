@@ -9,6 +9,7 @@ import { TilesetCombiner } from "./TilesetCombiner";
 import { TilesetMerger } from "./TilesetMerger";
 import { TilesetMerger3tz } from "./TilesetMerger3tz";
 import { TilesetUpgrader } from "./TilesetUpgrader";
+import { TilesetImplicitToExplicitConverter } from "./TilesetImplicitToExplicitConverter";
 
 /**
  * Convenience methods for executing the `combine`, `merge`, and
@@ -47,7 +48,7 @@ export class TilesetOperations {
   /**
    * Performs the `merge` command line operation.
    *
-   * @param tilesetSourceName - The tileset source name
+   * @param tilesetSourceNames - The tileset source names
    * @param tilesetTargetName - The tileset target name
    * @param overwrite - Whether the target should be overwritten if
    * it already exists
@@ -177,5 +178,29 @@ export class TilesetOperations {
       gltfUpgradeOptions
     );
     await tilesetUpgrader.upgradeTileset(tileset);
+  }
+
+  /**
+   * Performs the `implicitToExplicit` command line operation.
+   *
+   * @param tilesetSourceName - The tileset source name
+   * @param tilesetTargetName - The tileset target name
+   * @param overwrite - Whether the target should be overwritten if
+   * it already exists
+   * @returns A promise that resolves when the process is finished
+   * @throws TilesetError When the input could not be processed,
+   * or when the output already exists and `overwrite` was `false`.
+   */
+  static async implicitToExplicit(
+    tilesetSourceName: string,
+    tilesetTargetName: string,
+    overwrite: boolean
+  ) {
+    const converter = new TilesetImplicitToExplicitConverter();
+    await converter.convertImplicitToExplicit(
+      tilesetSourceName,
+      tilesetTargetName,
+      overwrite
+    );
   }
 }

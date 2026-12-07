@@ -89,10 +89,10 @@ export abstract class TilesetProcessor {
    * will be called when calling `end(close?:boolean)` on this
    * processor and passing in either `undefined` or `true`.
    *
-   * @param tilesetSourceName - The tileset source name
+   * @param tilesetSource - The tileset source
    * @param tilesetSourceJsonFileName - The name of the top-level
    * tileset JSON file in the source
-   * @param tilesetTargetName - The tileset target name
+   * @param tilesetTarget - The tileset target
    * @param tilesetTargetJsonFileName - The name of the top-level
    * tileset JSON file in the target
    * @returns A promise that resolves when this processor has been

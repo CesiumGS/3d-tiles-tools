@@ -61,6 +61,7 @@ export * from "./tilesetProcessing/TilesetCombiner";
 export * from "./tilesetProcessing/TilesetConverter";
 export * from "./tilesetProcessing/TilesetDataProcessor";
 export * from "./tilesetProcessing/TilesetEntryProcessor";
+export * from "./tilesetProcessing/TilesetImplicitToExplicitConverter";
 export * from "./tilesetProcessing/TilesetJsonCreator";
 export * from "./tilesetProcessing/TilesetMerger";
 export * from "./tilesetProcessing/TilesetMerger3tz";

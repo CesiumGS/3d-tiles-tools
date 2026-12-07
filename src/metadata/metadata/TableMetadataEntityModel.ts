@@ -12,6 +12,7 @@ import { PropertyTableModel } from "./PropertyTableModel";
  * @internal
  */
 export class TableMetadataEntityModel implements MetadataEntityModel {
+  private readonly className: string;
   private readonly propertyTableModel: PropertyTableModel;
   private readonly entityIndex: number;
   private readonly semanticToPropertyId: { [key: string]: string };
@@ -20,15 +21,22 @@ export class TableMetadataEntityModel implements MetadataEntityModel {
   };
 
   constructor(
+    className: string,
     propertyTableModel: PropertyTableModel,
     entityIndex: number,
     semanticToPropertyId: { [key: string]: string },
     enumValueValueNames: { [key: string]: { [key: number]: string } }
   ) {
+    this.className = className;
     this.propertyTableModel = propertyTableModel;
     this.entityIndex = entityIndex;
     this.semanticToPropertyId = semanticToPropertyId;
     this.enumValueValueNames = enumValueValueNames;
+  }
+
+  /** {@inheritDoc MetadataEntityModel.getClassName} */
+  getClassName(): string {
+    return this.className;
   }
 
   /** {@inheritDoc MetadataEntityModel.getPropertyValue} */

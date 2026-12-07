@@ -1,0 +1,47 @@
+{
+  "asset" : {
+    "extras" : {
+      "generator" : "J3DTiles-0.0.1-SNAPSHOT"
+    },
+    "version" : "1.1"
+  },
+  "schema" : {
+    "id" : "EXAMPLE_ID_001",
+    "classes" : {
+      "exampleClassA" : {
+        "properties" : {
+          "examplePropertyA" : {
+            "type" : "SCALAR",
+            "componentType" : "FLOAT32"
+          },
+          "examplePropertyB" : {
+            "type" : "SCALAR",
+            "componentType" : "FLOAT32",
+            "array" : true,
+            "count" : 12,
+            "semantic" : "TILE_BOUNDING_BOX"
+          }
+        }
+      }
+    }
+  },
+  "geometricError" : 1048576.0,
+  "root" : {
+    "boundingVolume" : {
+      "box" : [ 0.5, -0.5, 0.0, 0.5, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.1 ]
+    },
+    "geometricError" : 1024.0,
+    "refine" : "REPLACE",
+    "content" : {
+      "uri" : "content/content_{level}__{x}_{y}.glb"
+    },
+    "implicitTiling" : {
+      "subdivisionScheme" : "QUADTREE",
+      "subtreeLevels" : 2,
+      "availableLevels" : 2,
+      "subtrees" : {
+        "uri" : "subtrees/{level}.{x}.{y}.subtree"
+      }
+    }
+  }
+}

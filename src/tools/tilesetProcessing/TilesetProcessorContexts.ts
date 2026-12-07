@@ -96,10 +96,10 @@ export class TilesetProcessorContexts {
    * by calling `open`, and the given target has already been
    * initialized by calling `begin`.
    *
-   * @param tilesetSourceName - The tileset source name
+   * @param tilesetSource - The tileset source
    * @param tilesetSourceJsonFileName - The name of the top-level
    * tileset JSON file in the source
-   * @param tilesetTargetName - The tileset target name
+   * @param tilesetTarget - The tileset target
    * @param tilesetTargetJsonFileName - The name of the top-level
    * tileset JSON file in the target
    * @returns A promise that resolves when this the context

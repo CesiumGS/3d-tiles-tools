@@ -19,6 +19,7 @@ describe("metadata/MetadataEntityModel", function () {
         testProperty: 1234,
       };
       const entity = MetadataEntityModels.createFromClass(
+        "testMetadataClass",
         testMetadataClass,
         testMetadataEnums,
         entityJson
@@ -42,6 +43,7 @@ describe("metadata/MetadataEntityModel", function () {
       testProperty: undefined,
     };
     const entity = MetadataEntityModels.createFromClass(
+      "testMetadataClass",
       testMetadataClass,
       testMetadataEnums,
       entityJson
@@ -66,6 +68,7 @@ describe("metadata/MetadataEntityModel", function () {
       testProperty: 2345,
     };
     const entity = MetadataEntityModels.createFromClass(
+      "testMetadataClass",
       testMetadataClass,
       testMetadataEnums,
       entityJson
@@ -116,6 +119,7 @@ describe("metadata/MetadataEntityModel", function () {
       testProperty: "TEST_NO_DATA_ENUM_VALUE",
     };
     const entity = MetadataEntityModels.createFromClass(
+      "testMetadataClass",
       testMetadataClass,
       testMetadataEnums,
       entityJson
@@ -139,6 +143,7 @@ describe("metadata/MetadataEntityModel", function () {
       testProperty: [3.0, 4.0, 5.0],
     };
     const entity = MetadataEntityModels.createFromClass(
+      "testMetadataClass",
       testMetadataClass,
       testMetadataEnums,
       entityJson
@@ -163,6 +168,7 @@ describe("metadata/MetadataEntityModel", function () {
       testProperty: [3.0, 4.0, 5.0],
     };
     const entity = MetadataEntityModels.createFromClass(
+      "testMetadataClass",
       testMetadataClass,
       testMetadataEnums,
       entityJson
@@ -188,6 +194,7 @@ describe("metadata/MetadataEntityModel", function () {
       testProperty: [3.0, 4.0, 5.0],
     };
     const entity = MetadataEntityModels.createFromClass(
+      "testMetadataClass",
       testMetadataClass,
       testMetadataEnums,
       entityJson
@@ -213,6 +220,7 @@ describe("metadata/MetadataEntityModel", function () {
     };
     const testMetadataEnums = {};
     const entity = MetadataEntityModels.createFromClass(
+      "testMetadataClass",
       testMetadataClass,
       testMetadataEnums,
       entityJson
@@ -238,6 +246,7 @@ describe("metadata/MetadataEntityModel", function () {
       offset: [1.0, 2.0, 3.0],
     };
     const entity = MetadataEntityModels.createFromClass(
+      "testMetadataClass",
       testMetadataClass,
       testMetadataEnums,
       entityJson
@@ -263,6 +272,7 @@ describe("metadata/MetadataEntityModel", function () {
       offset: [1.0, 2.0, 3.0],
     };
     const entity = MetadataEntityModels.createFromClass(
+      "testMetadataClass",
       testMetadataClass,
       testMetadataEnums,
       entityJson
@@ -288,6 +298,7 @@ describe("metadata/MetadataEntityModel", function () {
       scale: [2.0, 3.0, 4.0],
     };
     const entity = MetadataEntityModels.createFromClass(
+      "testMetadataClass",
       testMetadataClass,
       testMetadataEnums,
       entityJson
@@ -315,6 +326,7 @@ describe("metadata/MetadataEntityModel", function () {
       scale: [2.0, 3.0, 4.0],
     };
     const entity = MetadataEntityModels.createFromClass(
+      "testMetadataClass",
       testMetadataClass,
       testMetadataEnums,
       entityJson

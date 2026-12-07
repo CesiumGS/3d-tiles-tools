@@ -1,3 +1,7 @@
+// Note: The functionality that is shown in this demo is now offered
+// via the 'implicitToExplicit' command line functionality, implemented
+// with the 'TilesetImplicitToExplicitConverter'.
+
 import { TraversedTile } from "3d-tiles-tools";
 import { TilesetEntry } from "3d-tiles-tools";
 

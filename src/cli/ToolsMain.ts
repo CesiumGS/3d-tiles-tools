@@ -531,6 +531,15 @@ export class ToolsMain {
     await TilesetOperations.combine(input, output, force);
   }
 
+  static async implicitToExplicit(
+    input: string,
+    output: string,
+    force: boolean
+  ) {
+    ToolsMain.ensureCanWrite(output, force);
+    await TilesetOperations.implicitToExplicit(input, output, force);
+  }
+
   static async upgrade(
     input: string,
     output: string,

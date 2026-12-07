@@ -108,7 +108,9 @@
   },
   "allowScripts": {
     "better-sqlite3@12.11.1": true,
-    "sharp@0.33.5": true,
-    "sharp@0.34.5": true
+    "sharp@0.33.5": true
+  },
+  "overrides": {
+     "sharp": "0.33.5"
   }
 }

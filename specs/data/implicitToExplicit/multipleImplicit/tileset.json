@@ -1,0 +1,54 @@
+{
+  "asset" : {
+    "extras" : {
+      "generator" : "J3DTiles-0.0.1-SNAPSHOT"
+    },
+    "version" : "1.1"
+  },
+  "geometricError" : 1048576.0,
+  "root" : {
+    "boundingVolume" : {
+      "box" : [ 0.5, -0.5, 0.0, 0.5, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.001 ]
+    },
+    "geometricError" : 1024.0,
+    "refine" : "REPLACE",
+    "children": [
+      {
+        "boundingVolume" : {
+          "box" : [ 0.5, -0.5, 0.0, 0.5, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.001 ]
+        },
+        "geometricError" : 1.0,
+        "refine" : "REPLACE",
+        "content" : {
+          "uri" : "implicitA/content/content_{level}__{x}_{y}.glb"
+        },
+        "implicitTiling" : {
+          "subdivisionScheme" : "QUADTREE",
+          "subtreeLevels" : 2,
+          "availableLevels" : 2,
+          "subtrees" : {
+            "uri" : "implicitA/subtrees/{level}.{x}.{y}.subtree"
+          }
+        }
+      },
+      {
+        "boundingVolume" : {
+          "box" : [ 0.5, -0.5, 0.0, 0.5, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.001 ]
+        },
+        "geometricError" : 1.0,
+        "refine" : "REPLACE",
+        "content" : {
+          "uri" : "implicitB/content/content_{level}__{x}_{y}.glb"
+        },
+        "implicitTiling" : {
+          "subdivisionScheme" : "QUADTREE",
+          "subtreeLevels" : 2,
+          "availableLevels" : 2,
+          "subtrees" : {
+            "uri" : "implicitB/subtrees/{level}.{x}.{y}.subtree"
+          }
+        }
+      }
+    ]
+  }
+}

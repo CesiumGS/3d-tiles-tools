@@ -49,6 +49,7 @@ export class MetadataEntityModels {
     }
     const entityProperties = entity.properties ?? {};
     return this.createFromClass(
+      entity.class,
       metadataClass,
       schema.enums || {},
       entityProperties
@@ -61,6 +62,7 @@ export class MetadataEntityModels {
    *
    * See the `create` method for details.
    *
+   * @param className - The name of the class that the data conforms to
    * @param metadataClass - The `MetadataClass`
    * @param metadataEnums - The enum definitions from the schema, for
    * the case that the class contains enum properties
@@ -68,6 +70,7 @@ export class MetadataEntityModels {
    * @returns The `MetadataEntityModel`
    */
   static createFromClass(
+    className: string,
     metadataClass: MetadataClass,
     metadataEnums: { [key: string]: MetadataEnum },
     entityProperties: { [key: string]: any }
@@ -77,6 +80,7 @@ export class MetadataEntityModels {
     const semanticToPropertyId =
       MetadataEntityModels.computeSemanticToPropertyIdMapping(metadataClass);
     const metadataEntityModel = new DefaultMetadataEntityModel(
+      className,
       metadataClass,
       semanticToPropertyId,
       entityProperties
