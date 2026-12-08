@@ -295,7 +295,7 @@ describe("ImplicitTilings", function () {
     expect(actualCoordinates.toArray()).toEqual(expectedCoordinates.toArray());
   });
 
-  it("computes the right coordinates for QUADTREE in globalizeCoordinates", function () {
+  it("computes the right coordinates for OCTREE in globalizeCoordinates", function () {
     const implicitTiling = createOctreeImplicitTiling(3);
     const actualCoordinates = ImplicitTilings.globalizeCoordinates(
       implicitTiling,

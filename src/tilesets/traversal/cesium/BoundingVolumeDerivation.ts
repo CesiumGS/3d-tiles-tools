@@ -294,7 +294,6 @@ export class BoundingVolumeDerivation {
       return boundingVolumeS2;
     }
     // Extract the first 3 face bits from the 64-bit S2 cell ID.
-    // eslint-disable-next-line no-undef
     const baseCellId = S2Cell.getIdFromToken(boundingVolumeS2.token);
     const face = Number(baseCellId >> BigInt(61));
     // The Hilbert curve is rotated for the "odd" faces on the S2 Earthcube.

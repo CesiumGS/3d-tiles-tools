@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
 import { TilesetUpgrader } from "../../../src/tools";
 
 import { Tileset } from "../../../src/structure";

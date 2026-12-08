@@ -77,6 +77,7 @@ export class BinarySubtreeDataResolver {
     try {
       subtreeJson = Buffers.getJson(jsonBuffer);
       subtree = subtreeJson;
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       throw new ImplicitTilingError("Could not parse subtree JSON data");
     }

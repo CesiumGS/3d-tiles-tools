@@ -43,6 +43,7 @@ export class FileResourceResolver implements ResourceResolver {
       fs.readSync(fd, buffer, 0, maxBytes, 0);
       fs.closeSync(fd);
       return buffer;
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       return undefined;
     }

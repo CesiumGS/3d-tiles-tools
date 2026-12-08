@@ -30,7 +30,7 @@
     "@gltf-transform/core": "^4.4.0",
     "@gltf-transform/extensions": "^4.4.0",
     "@gltf-transform/functions": "^4.4.0",
-    "archiver": "^5.3.1",
+    "archiver": "^7.0.1",
     "better-sqlite3": "^12.11.1",
     "cesium": "^1.103.0",
     "draco3d": "^1.5.6",
@@ -43,30 +43,31 @@
     "pino": "^8.15.0",
     "pino-pretty": "^10.2.0",
     "seedrandom": "^3.0.5",
-    "sharp": "0.33.5",
+    "sharp": "~0.35.3",
     "yargs": "^17.5.1"
   },
   "devDependencies": {
+    "@eslint/js": "^9.0.0",
     "@microsoft/api-documenter": "^7.19.24",
     "@microsoft/api-extractor": "^7.33.6",
     "@types/jasmine": "^4.0.3",
-    "@typescript-eslint/eslint-plugin": "^5.38.0",
-    "@typescript-eslint/parser": "^5.38.0",
-    "@types/node": "18.19.115",
+    "@types/node": "^26.6.11",
     "@types/yargs": "^17.0.22",
-    "c8": "^8.0.1",
-    "del-cli": "^5.0.0",
-    "eslint": "^8.23.1",
-    "eslint-config-cesium": "^9.0.0",
-    "eslint-config-prettier": "^8.3.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "c8": "^5.0.2",
+    "del-cli": "^8.0.1",
+    "eslint": "^9.0.0",
+    "eslint-config-cesium": "^11.0.0",
+    "eslint-config-prettier": "^9.1.2",
     "eslint-plugin-node": "^11.1.0",
-    "glob": "^10.3.10",
-    "jasmine": "^4.3.0",
+    "glob": "^15.0.2",
+    "jasmine": "^7.0.0",
     "mkdirp": "^1.0.4",
-    "nyc": "^15.1.0",
     "prettier": "2.7.1",
-    "ts-node": "^10.9.1",
-    "typescript": "^4.8.3"
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.75.0"
   },
   "scripts": {
     "about:start": "echo 'Start the tools, as a TypeScript command line application'",
@@ -86,7 +87,7 @@
     "about:package-clean": "echo 'Delete the contents of the 'build' output folder'",
     "about:package-prepare": "echo 'Prepare a package: Linting, formatting, build, test, documentation, and third-party information updates'",
     "about:package": "echo 'Prepare a package that can then be published on NPM'",
-    "start": "npx ts-node src/cli/main.ts",
+    "start": "npx tsx src/cli/main.ts",
     "eslint": "eslint \"./**/*.ts\" --cache",
     "build": "tsc --build --verbose --force && npm run build-post",
     "build-post": "npm run build-post-ktx && npm run build-post-cli",
@@ -108,9 +109,11 @@
   },
   "allowScripts": {
     "better-sqlite3@12.11.1": true,
-    "sharp@0.33.5": true
+    "esbuild@0.28.2": true,
+    "sharp@0.35.3": true
   },
   "overrides": {
-     "sharp": "0.33.5"
+    "minimatch": "^11.0.8",
+    "yargs-parser": "^21.1.1"
   }
 }

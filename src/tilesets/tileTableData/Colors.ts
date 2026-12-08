@@ -75,11 +75,11 @@ export class Colors {
     for (let i = 0; i < 3; i++) {
       const c = srgb[i];
       if (c <= 0.04045) {
-        // eslint-disable-next-line no-loss-of-precision, @typescript-eslint/no-loss-of-precision
+        // eslint-disable-next-line no-loss-of-precision
         linear[i] = srgb[i] * 0.07739938080495356037151702786378;
       } else {
         linear[i] = Math.pow(
-          // eslint-disable-next-line no-loss-of-precision, @typescript-eslint/no-loss-of-precision
+          // eslint-disable-next-line no-loss-of-precision
           (c + 0.055) * 0.94786729857819905213270142180095,
           2.4
         );

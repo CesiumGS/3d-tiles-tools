@@ -118,7 +118,6 @@ describe("BasicTilesetProcessor on implicit input", function () {
 
     // Ensure that the template URI was updated
     const templateUri = outputTileset.root.content?.uri;
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     expect(path.basename(templateUri!).startsWith("PROCESSED")).toBeTrue();
   });
 });

@@ -425,6 +425,7 @@ export class SpecHelpers {
       const json = JSON.parse(buffer.toString());
       const jsonString = JSON.stringify(json, null, 2);
       return jsonString;
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (e) {
       return undefined;
     }

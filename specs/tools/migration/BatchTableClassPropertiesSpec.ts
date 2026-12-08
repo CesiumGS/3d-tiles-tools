@@ -101,7 +101,7 @@ describe("BatchTableClassProperties", function () {
     expect(classProperty.count).toBeUndefined();
   });
 
-  it("obtains the right type for INT8 values", async function () {
+  it("obtains the right type for INT8 array values", async function () {
     const propertyName = "specProperty";
     const value = [
       [12, -23],

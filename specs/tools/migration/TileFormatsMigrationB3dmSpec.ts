@@ -102,7 +102,6 @@ describe("TileFormatsMigrationB3dm", function () {
     const actualInputNumAccessors = inputJson.accessors?.length;
     expect(actualInputNumAccessors).toBe(2);
 
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const inputPrimitives = inputJson.meshes![0].primitives as any[];
     expect(inputPrimitives[0].attributes).toEqual({ _BATCHID: 0 });
     expect(inputPrimitives[1].attributes).toEqual({ BATCHID: 0 });
@@ -127,7 +126,6 @@ describe("TileFormatsMigrationB3dm", function () {
     const actualOutputNumAccessors = outputJson.accessors?.length;
     expect(actualOutputNumAccessors).toBe(2);
 
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const outputPrimitives = outputJson.meshes![0].primitives as any[];
     expect(outputPrimitives[0].attributes).toEqual({ _FEATURE_ID_0: 0 });
     expect(outputPrimitives[1].attributes).toEqual({ _FEATURE_ID_0: 0 });

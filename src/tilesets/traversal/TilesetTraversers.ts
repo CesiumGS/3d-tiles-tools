@@ -291,6 +291,7 @@ export class TilesetTraversers {
       // XXX TODO There is no matching 'close' call for this!
       try {
         await externalTilesetSource.open(absoluteUri);
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
       } catch (e) {
         logger.warn(
           `Could not open external tileset from ${absoluteUri} - ignoring`
@@ -306,6 +307,7 @@ export class TilesetTraversers {
       }
       try {
         externalTileset = JSON.parse(tilesetJsonData.toString("utf-8"));
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
       } catch (e) {
         throw new DataError(
           `Could not parse tileset from ${tilesetJsonFileName}`
@@ -359,6 +361,7 @@ export class TilesetTraversers {
       try {
         const schema = JSON.parse(schemaData.toString("utf-8"));
         return schema;
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
       } catch (e) {
         throw new DataError(`Could not parse schema from ${uri}`);
       }

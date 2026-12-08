@@ -51,6 +51,7 @@ for (const testCase of testCases) {
       if (tilesetTarget) {
         try {
           await tilesetTarget.end();
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (e) {
           // Ignored
         }

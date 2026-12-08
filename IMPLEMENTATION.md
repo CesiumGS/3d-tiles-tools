@@ -23,7 +23,7 @@ The subdirectories are
 
 Running the tests with Jasmine eventually looks simple: Jasmine has to be started with
 
-`npx ts-node node_modules/jasmine/bin/jasmine.js ...`
+`npx tsx node_modules/jasmine/bin/jasmine.js ...`
 
 The test data is stored in `./specs/data`.
 

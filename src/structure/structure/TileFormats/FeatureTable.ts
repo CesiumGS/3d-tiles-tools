@@ -5,4 +5,5 @@ import { RootProperty } from "../RootProperty";
  * the position and appearance properties for features in a tile.
  * @internal
  */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface FeatureTable extends RootProperty {}

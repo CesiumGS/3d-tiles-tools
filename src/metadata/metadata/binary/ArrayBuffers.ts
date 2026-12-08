@@ -17,9 +17,15 @@ export class ArrayBuffers {
     // the internal buffer pool. This obscure line makes sure
     // that the result is an `ArrayBuffer` that actually
     // has the same contents as the `buffer`....
-    return buffer.buffer.slice(
+    const arrayBuffer = buffer.buffer.slice(
       buffer.byteOffset,
       buffer.byteOffset + buffer.byteLength
     );
+    // NEW, the latest and greatest: Suddenly, 'slice' did
+    // no longer return an 'ArrayBuffer', but an
+    // 'ArrayBuffer | SharedArrayBuffer', so do another
+    // conversion here...
+    const result = new Uint8Array(arrayBuffer).slice().buffer;
+    return result;
   }
 }
