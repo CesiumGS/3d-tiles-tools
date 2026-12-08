@@ -67,7 +67,7 @@ npx 3d-tiles-tools combine -i ./specs/data/combineTilesets/input -o ./specs/data
 
 Merge multiple tilesets into a single one that refers to the input tilesets as external tilesets.
 
-> **Note** about the difference between `merge` and `combine`: The `merge` command creates a _new_ tileset that _refers_ to the given ones as _external_ tilsets. This means that the resulting tileset is not complete _without_ the ones that are used as the inputs for the `merge` command.
+> **Note** about the difference between `merge` and `combine`: The `merge` command creates a _new_ tileset that _refers_ to the given ones as _external_ tilesets. This means that the resulting tileset is not complete _without_ the ones that are used as the inputs for the `merge` command.
 
 Example:
 ```
@@ -365,7 +365,7 @@ Execute a sequence of operations that are described in a JSON file.
 - A tileset stage has an array of 'content stages'
 - A content stage has a `name` and a `description`
 
-A simple example pipline may therefore look like this:
+A simple example pipeline may therefore look like this:
 ```
 {
   "input": "./specs/data/TilesetOfTilesetsWithUris",
