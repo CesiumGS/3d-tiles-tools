@@ -113,7 +113,12 @@
     "sharp@0.35.3": true
   },
   "overrides": {
-    "minimatch": "^11.0.8",
-    "yargs-parser": "^21.1.1"
+    "yargs-parser": "^21.1.1",
+    "@microsoft/api-extractor": {
+      "minimatch": "^11.0.8"
+    },
+    "readdir-glob": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
