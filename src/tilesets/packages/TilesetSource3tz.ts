@@ -1,5 +1,6 @@
 import fs from "fs";
 import zlib from "zlib";
+import * as zstd from "zstd-napi";
 
 import { defined, Iterables } from "../../base";
 
@@ -90,9 +91,17 @@ export class TilesetSource3tz implements TilesetSource {
     }
     if (entry.compression_method === 8) {
       // Indicating DEFLATE
+      console.log("Found DEFLATE");
       const inflatedData = zlib.inflateRawSync(entry.data);
       return inflatedData;
     }
+    if (entry.compression_method === 93) {
+      // Indicating ZSTD
+      console.log("Found ZSTD");
+      const inflatedData = zstd.decompress(entry.data);
+      return inflatedData;
+    }
+    console.log("Found STORE (probably...)");
     return entry.data;
   }
 
