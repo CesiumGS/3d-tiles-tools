@@ -23,7 +23,7 @@ The subdirectories are
 
 Running the tests with Jasmine eventually looks simple: Jasmine has to be started with
 
-`npx ts-node node_modules/jasmine/bin/jasmine.js ...`
+`npx tsx node_modules/jasmine/bin/jasmine.js ...`
 
 The test data is stored in `./specs/data`.
 
@@ -99,7 +99,7 @@ The build scripts that are used for the release process are documented with `abo
     - `docs-extract-api`,
     - `docs-generate-markdown`,
 
- The intention is to make sure that each "top-level" (single-word) script can be executed without any preconditions (athough this pattern may not be applied for all steps). Intermediate steps can be executed manually or as part of other steps when it is ensured that the respective preconditions are met.
+ The intention is to make sure that each "top-level" (single-word) script can be executed without any preconditions (although this pattern may not be applied for all steps). Intermediate steps can be executed manually or as part of other steps when it is ensured that the respective preconditions are met.
 
 The following `devDependencies` are *only* used for the implementation of the build process:
 

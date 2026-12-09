@@ -30,7 +30,7 @@ const inputStringDefinition: any = {
   global: true,
   normalize: true,
   // Yes, this should be "string". But yargs crashes when the
-  // the program is started with "npx ts-node" and an option
+  // the program is started with "npx tsx" and an option
   // is defined to be "string" but given multiple times.
   type: "array",
   demandOption: true,

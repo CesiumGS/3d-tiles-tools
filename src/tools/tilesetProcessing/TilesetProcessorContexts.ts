@@ -73,6 +73,7 @@ export class TilesetProcessorContexts {
       if (tilesetSource) {
         try {
           await tilesetSource.close();
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (e) {
           // Error already about to be re-thrown
         }
@@ -80,6 +81,7 @@ export class TilesetProcessorContexts {
       if (tilesetTarget) {
         try {
           await tilesetTarget.end();
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (e) {
           // Error already about to be re-thrown
         }
@@ -193,6 +195,7 @@ export class TilesetProcessorContexts {
     } catch (error) {
       try {
         await context.tilesetTarget.end();
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
       } catch (e) {
         // Error already about to be re-thrown
       }

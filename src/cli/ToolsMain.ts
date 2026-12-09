@@ -734,6 +734,7 @@ export class ToolsMain {
       const externalGlbUri = path.resolve(baseDir, uri);
       try {
         return fs.readFileSync(externalGlbUri);
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
       } catch (error) {
         logger.error(`Could not resolve ${uri} against ${baseDir}`);
       }

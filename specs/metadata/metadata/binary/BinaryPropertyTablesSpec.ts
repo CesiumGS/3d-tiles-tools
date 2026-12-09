@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { Schema } from "../../../../src/structure";
 import { BinaryPropertyTables } from "../../../../src/metadata";
 

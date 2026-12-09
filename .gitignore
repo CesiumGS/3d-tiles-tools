@@ -2,7 +2,6 @@
 package-lock.json
 .eslintcache
 /.vscode
-/.nyc_output
 /coverage
 /node_modules
 /demos/node_modules

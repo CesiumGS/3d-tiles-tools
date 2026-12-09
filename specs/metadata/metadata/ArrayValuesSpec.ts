@@ -364,7 +364,7 @@ describe("metadata/ArrayValues", function () {
   //==========================================================================
   // anyDeepLessThan number, number
 
-  it("performs anyDeepLessThan for number,number", function () {
+  it("performs anyDeepLessThan for number,number A", function () {
     const a = 4;
     const b = 5;
     const expected = true;
@@ -372,7 +372,7 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepLessThan for number,number", function () {
+  it("performs anyDeepLessThan for number,number B", function () {
     const a = 6;
     const b = 5;
     const expected = false;
@@ -380,14 +380,14 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepLessThan for number[],number[]", function () {
+  it("performs anyDeepLessThan for number[],number[] A", function () {
     const a = [4, 5];
     const b = [5, 5];
     const expected = true;
     const actual = ArrayValues.anyDeepLessThan(a, b);
     expect(actual).toEqual(expected);
   });
-  it("performs anyDeepLessThan for number[],number[]", function () {
+  it("performs anyDeepLessThan for number[],number[] B", function () {
     const a = [6, 5];
     const b = [5, 5];
     const expected = false;
@@ -398,7 +398,7 @@ describe("metadata/ArrayValues", function () {
   //==========================================================================
   // anyDeepLessThan bigint, number
 
-  it("performs anyDeepLessThan for bigint,number", function () {
+  it("performs anyDeepLessThan for bigint,number A", function () {
     const a = BigInt(4);
     const b = 5;
     const expected = true;
@@ -406,7 +406,7 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepLessThan for bigint,number", function () {
+  it("performs anyDeepLessThan for bigint,number B", function () {
     const a = BigInt(6);
     const b = 5;
     const expected = false;
@@ -414,14 +414,14 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepLessThan for bigint[],number[]", function () {
+  it("performs anyDeepLessThan for bigint[],number[] A", function () {
     const a = [BigInt(4), BigInt(5)];
     const b = [5, 5];
     const expected = true;
     const actual = ArrayValues.anyDeepLessThan(a, b);
     expect(actual).toEqual(expected);
   });
-  it("performs anyDeepLessThan for bigint[],number[]", function () {
+  it("performs anyDeepLessThan for bigint[],number[] B", function () {
     const a = [BigInt(6), BigInt(5)];
     const b = [5, 5];
     const expected = false;
@@ -432,7 +432,7 @@ describe("metadata/ArrayValues", function () {
   //==========================================================================
   // anyDeepLessThan number, bigint
 
-  it("performs anyDeepLessThan for number,bigint", function () {
+  it("performs anyDeepLessThan for number,bigint A", function () {
     const a = 4;
     const b = BigInt(5);
     const expected = true;
@@ -440,7 +440,7 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepLessThan for number,bigint", function () {
+  it("performs anyDeepLessThan for number,bigint B", function () {
     const a = 6;
     const b = BigInt(5);
     const expected = false;
@@ -448,14 +448,14 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepLessThan for number[],bigint[]", function () {
+  it("performs anyDeepLessThan for number[],bigint[] A", function () {
     const a = [4, 5];
     const b = [BigInt(5), BigInt(5)];
     const expected = true;
     const actual = ArrayValues.anyDeepLessThan(a, b);
     expect(actual).toEqual(expected);
   });
-  it("performs anyDeepLessThan for number[],bigint[]", function () {
+  it("performs anyDeepLessThan for number[],bigint[] B", function () {
     const a = [6, 5];
     const b = [BigInt(5), BigInt(5)];
     const expected = false;
@@ -466,7 +466,7 @@ describe("metadata/ArrayValues", function () {
   //==========================================================================
   // anyDeepLessThan bigint,bigint
 
-  it("performs anyDeepLessThan for bigint,bigint", function () {
+  it("performs anyDeepLessThan for bigint,bigint A", function () {
     const a = BigInt(4);
     const b = BigInt(5);
     const expected = true;
@@ -474,7 +474,7 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepLessThan for bigint,bigint", function () {
+  it("performs anyDeepLessThan for bigint,bigint B", function () {
     const a = BigInt(6);
     const b = BigInt(5);
     const expected = false;
@@ -482,14 +482,14 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepLessThan for bigint[],bigint[]", function () {
+  it("performs anyDeepLessThan for bigint[],bigint[] A", function () {
     const a = [BigInt(4), BigInt(5)];
     const b = [BigInt(5), BigInt(5)];
     const expected = true;
     const actual = ArrayValues.anyDeepLessThan(a, b);
     expect(actual).toEqual(expected);
   });
-  it("performs anyDeepLessThan for bigint[],bigint[]", function () {
+  it("performs anyDeepLessThan for bigint[],bigint[] B", function () {
     const a = [BigInt(6), BigInt(5)];
     const b = [BigInt(5), BigInt(5)];
     const expected = false;
@@ -500,7 +500,7 @@ describe("metadata/ArrayValues", function () {
   //==========================================================================
   // anyDeepGreaterThan number, number
 
-  it("performs anyDeepGreaterThan for number,number", function () {
+  it("performs anyDeepGreaterThan for number,number A", function () {
     const a = 4;
     const b = 5;
     const expected = false;
@@ -508,7 +508,7 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepGreaterThan for number,number", function () {
+  it("performs anyDeepGreaterThan for number,number B", function () {
     const a = 6;
     const b = 5;
     const expected = true;
@@ -516,14 +516,14 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepGreaterThan for number[],number[]", function () {
+  it("performs anyDeepGreaterThan for number[],number[] A", function () {
     const a = [4, 5];
     const b = [5, 5];
     const expected = false;
     const actual = ArrayValues.anyDeepGreaterThan(a, b);
     expect(actual).toEqual(expected);
   });
-  it("performs anyDeepGreaterThan for number[],number[]", function () {
+  it("performs anyDeepGreaterThan for number[],number[] B", function () {
     const a = [6, 5];
     const b = [5, 5];
     const expected = true;
@@ -534,7 +534,7 @@ describe("metadata/ArrayValues", function () {
   //==========================================================================
   // anyDeepGreaterThan bigint, number
 
-  it("performs anyDeepGreaterThan for bigint,number", function () {
+  it("performs anyDeepGreaterThan for bigint,number A", function () {
     const a = BigInt(4);
     const b = 5;
     const expected = false;
@@ -542,7 +542,7 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepGreaterThan for bigint,number", function () {
+  it("performs anyDeepGreaterThan for bigint,number B", function () {
     const a = BigInt(6);
     const b = 5;
     const expected = true;
@@ -550,14 +550,14 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepGreaterThan for bigint[],number[]", function () {
+  it("performs anyDeepGreaterThan for bigint[],number[] A", function () {
     const a = [BigInt(4), BigInt(5)];
     const b = [5, 5];
     const expected = false;
     const actual = ArrayValues.anyDeepGreaterThan(a, b);
     expect(actual).toEqual(expected);
   });
-  it("performs anyDeepGreaterThan for bigint[],number[]", function () {
+  it("performs anyDeepGreaterThan for bigint[],number[] B", function () {
     const a = [BigInt(6), BigInt(5)];
     const b = [5, 5];
     const expected = true;
@@ -568,7 +568,7 @@ describe("metadata/ArrayValues", function () {
   //==========================================================================
   // anyDeepGreaterThan number, bigint
 
-  it("performs anyDeepGreaterThan for number,bigint", function () {
+  it("performs anyDeepGreaterThan for number,bigint A", function () {
     const a = 4;
     const b = BigInt(5);
     const expected = false;
@@ -576,7 +576,7 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepGreaterThan for number,bigint", function () {
+  it("performs anyDeepGreaterThan for number,bigint B", function () {
     const a = 6;
     const b = BigInt(5);
     const expected = true;
@@ -584,14 +584,14 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepGreaterThan for number[],bigint[]", function () {
+  it("performs anyDeepGreaterThan for number[],bigint[] A", function () {
     const a = [4, 5];
     const b = [BigInt(5), BigInt(5)];
     const expected = false;
     const actual = ArrayValues.anyDeepGreaterThan(a, b);
     expect(actual).toEqual(expected);
   });
-  it("performs anyDeepGreaterThan for number[],bigint[]", function () {
+  it("performs anyDeepGreaterThan for number[],bigint[] B", function () {
     const a = [6, 5];
     const b = [BigInt(5), BigInt(5)];
     const expected = true;
@@ -602,7 +602,7 @@ describe("metadata/ArrayValues", function () {
   //==========================================================================
   // anyDeepGreaterThan bigint,bigint
 
-  it("performs anyDeepGreaterThan for bigint,bigint", function () {
+  it("performs anyDeepGreaterThan for bigint,bigint A", function () {
     const a = BigInt(4);
     const b = BigInt(5);
     const expected = false;
@@ -610,7 +610,7 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepGreaterThan for bigint,bigint", function () {
+  it("performs anyDeepGreaterThan for bigint,bigint B", function () {
     const a = BigInt(6);
     const b = BigInt(5);
     const expected = true;
@@ -618,14 +618,14 @@ describe("metadata/ArrayValues", function () {
     expect(actual).toEqual(expected);
   });
 
-  it("performs anyDeepGreaterThan for bigint[],bigint[]", function () {
+  it("performs anyDeepGreaterThan for bigint[],bigint[] A", function () {
     const a = [BigInt(4), BigInt(5)];
     const b = [BigInt(5), BigInt(5)];
     const expected = false;
     const actual = ArrayValues.anyDeepGreaterThan(a, b);
     expect(actual).toEqual(expected);
   });
-  it("performs anyDeepGreaterThan for bigint[],bigint[]", function () {
+  it("performs anyDeepGreaterThan for bigint[],bigint[] B", function () {
     const a = [BigInt(6), BigInt(5)];
     const b = [BigInt(5), BigInt(5)];
     const expected = true;

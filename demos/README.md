@@ -16,7 +16,7 @@ In the `/demos/` subdirectory:
 
 Then, each of these demos can be started (from the root directory of the 3D Tiles Tools!) with
 
-`npx ts-node ./demos/`_`<PackageName>`_`/`_`<DemoName>`_`.ts`
+`npx tsx ./demos/`_`<PackageName>`_`/`_`<DemoName>`_`.ts`
 
 ### General tool functions
 

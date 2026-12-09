@@ -23,22 +23,22 @@ async function createTilesetInMemory() {
 // interface is checked for these implementations:
 const testCases = [
   {
-    description: "TilesetSourceFs",
+    description: "TilesetSource (TilesetSourceFs)",
     creationFunction: () => new TilesetSourceFs(),
     sourceName: SPECS_DATA_BASE_DIRECTORY + "/Tileset/",
   },
   {
-    description: "TilesetSource3tz",
+    description: "TilesetSource (TilesetSource3tz)",
     creationFunction: () => new TilesetSource3tz(),
     sourceName: SPECS_DATA_BASE_DIRECTORY + "/tileset.3tz",
   },
   {
-    description: "TilesetSource3dtiles",
+    description: "TilesetSource (TilesetSource3dtiles)",
     creationFunction: () => new TilesetSource3dtiles(),
     sourceName: SPECS_DATA_BASE_DIRECTORY + "/tileset.3dtiles",
   },
   {
-    description: "TilesetInMemory",
+    description: "TilesetSource (TilesetInMemory)",
     creationFunction: createTilesetInMemory,
     sourceName: SPECS_DATA_BASE_DIRECTORY + "/tileset.3dtiles",
   },

@@ -35,6 +35,7 @@ export class BufferedContentData implements ContentData {
     let data: Buffer | undefined = undefined;
     try {
       data = fs.readFileSync(uri);
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       logger.warn(`Could not read content data from ${uri}`);
     }
@@ -143,6 +144,7 @@ export class BufferedContentData implements ContentData {
     try {
       this._parsedObject = JSON.parse(this._data.toString());
       return this._parsedObject;
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       this._parsedObject = undefined;
       this._parsedObjectWasRequested = true;

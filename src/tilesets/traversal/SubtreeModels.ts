@@ -89,6 +89,7 @@ export class SubtreeModels {
       try {
         subtreeJson = Buffers.getJson(subtreeData);
         subtree = subtreeJson;
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
       } catch (error) {
         const message =
           `Could not parse subtree JSON from URI ${subtreeUri} that was ` +

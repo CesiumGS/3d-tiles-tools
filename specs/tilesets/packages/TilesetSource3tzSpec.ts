@@ -10,7 +10,7 @@ describe("TilesetSource3tz", function () {
     await tilesetSource.open(SPECS_DATA_BASE_DIRECTORY + "/packages/valid.3tz");
     await tilesetSource.close();
   });
-  it("works with a valid package", async function () {
+  it("works with a valid small package", async function () {
     const tilesetSource = new TilesetSource3tz();
     await tilesetSource.open(
       SPECS_DATA_BASE_DIRECTORY + "/packages/validSmall.3tz"

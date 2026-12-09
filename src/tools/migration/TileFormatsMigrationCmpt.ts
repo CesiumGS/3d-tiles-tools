@@ -94,6 +94,7 @@ export class TileFormatsMigrationCmpt {
       try {
         const schemaJson = JSON.parse(schemaJsonBuffer.toString());
         return schemaJson;
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
       } catch (e) {
         console.error("Could not parse schema from " + schemaUri);
         return undefined;

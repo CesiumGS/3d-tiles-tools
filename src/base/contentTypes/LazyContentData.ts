@@ -168,6 +168,7 @@ export class LazyContentData implements ContentData {
     try {
       this._parsedObject = JSON.parse(data.toString());
       return this._parsedObject;
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       this._parsedObject = undefined;
       this._parsedObjectWasRequested = true;
