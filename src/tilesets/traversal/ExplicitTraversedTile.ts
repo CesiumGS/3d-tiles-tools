@@ -1,4 +1,5 @@
 import { ResourceResolver } from "../../base";
+import { LogMessages } from "../../base";
 
 import { Tileset } from "../../structure";
 import { Tile } from "../../structure";
@@ -65,18 +66,6 @@ export class ExplicitTraversedTile implements TraversedTile {
    * implicit tileset (e.g. the subtree files).
    */
   private readonly _resourceResolver;
-
-  /**
-   * Workaround for the tilers issue behind
-   * https://github.com/CesiumGS/cesium/issues/13195 :
-   *
-   * This indicates whether this tile has encountered an invalid
-   * combination of it being an implicit tileset root (meaning
-   * that its tile has an 'implicitTiling') and its tile
-   * containing 'metadata', and the corresponding error message
-   * was logged.
-   */
-  private _implicitRootMetadataWarningLogged = false;
 
   /**
    * Convenience function to create the root tile for a tile
@@ -190,12 +179,14 @@ export class ExplicitTraversedTile implements TraversedTile {
     const schema = this._schema;
     if (schema) {
       if (finalTile.metadata && finalTile.implicitTiling) {
-        if (!this._implicitRootMetadataWarningLogged) {
-          logger.warn(
-            "The root tile of an implicit tileset may not contain metadata - ignoring"
-          );
-          this._implicitRootMetadataWarningLogged = true;
-        }
+        // Workaround for the tilers issue behind
+        // https://github.com/CesiumGS/cesium/issues/13195 :
+        // Ignore any metadata in the implicit root
+        LogMessages.warnOnce(
+          logger,
+          "tilesets/traversal/ExplicitTraversedTile/implicit-root-metadata",
+          "The root tile of an implicit tileset may not contain metadata - ignoring"
+        );
       } else {
         MetadataSemanticOverrides.applyExplicitTileMetadataSemanticOverrides(
           finalTile,
