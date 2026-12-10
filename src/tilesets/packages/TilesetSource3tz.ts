@@ -2,13 +2,19 @@ import fs from "fs";
 import zlib from "zlib";
 import * as zstd from "zstd-napi";
 
-import { defined, Iterables } from "../../base";
+import { defined } from "../../base";
+import { Iterables } from "../../base";
+import { LogMessages } from "../../base";
 
 import { TilesetSource } from "../tilesetData/TilesetSource";
 import { TilesetError } from "../tilesetData/TilesetError";
 
 import { IndexEntry } from "./IndexEntry";
 import { ArchiveFunctions3tz } from "./ArchiveFunctions3tz";
+import { CompressionMethod } from "./CompressionMethod";
+
+import { Loggers } from "../../base";
+const logger = Loggers.get("TilesetSource3tz");
 
 /**
  * Implementation of a TilesetSource based on a 3TZ file.
@@ -89,19 +95,24 @@ export class TilesetSource3tz implements TilesetSource {
     if (!entry) {
       return undefined;
     }
-    if (entry.compression_method === 8) {
-      // Indicating DEFLATE
-      console.log("Found DEFLATE");
+
+    const compressionMethod = entry.compression_method;
+    if (compressionMethod === CompressionMethod.STORE) {
+      return entry.data;
+    }
+    if (compressionMethod === CompressionMethod.DEFLATE) {
       const inflatedData = zlib.inflateRawSync(entry.data);
       return inflatedData;
     }
-    if (entry.compression_method === 93) {
-      // Indicating ZSTD
-      console.log("Found ZSTD");
+    if (compressionMethod === CompressionMethod.ZSTD) {
       const inflatedData = zstd.decompress(entry.data);
       return inflatedData;
     }
-    console.log("Found STORE (probably...)");
+    LogMessages.warnOnce(
+      logger,
+      "tilesets/packages/TilesetSource3tz/unsupported-compression-method",
+      `Unsupported compression method: ${compressionMethod}`
+    );
     return entry.data;
   }
 

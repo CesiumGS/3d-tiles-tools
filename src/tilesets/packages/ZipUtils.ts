@@ -33,8 +33,9 @@ export class ZipUtils {
           },
           async flush(controller) {
             const input = Buffer.concat(chunks);
+            const compressionLevel = options?.level ?? 0;
             const compressed = zstd.compress(input, {
-              compressionLevel: options?.level ?? 3,
+              compressionLevel: compressionLevel,
             });
             controller.enqueue(new Uint8Array(compressed));
           },

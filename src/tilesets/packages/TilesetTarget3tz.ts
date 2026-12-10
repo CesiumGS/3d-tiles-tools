@@ -29,6 +29,11 @@ export class TilesetTarget3tz implements TilesetTarget {
   private readonly compressionMethod: CompressionMethod;
 
   /**
+   * The compression level, in [0, 9]
+   */
+  private readonly compressionLevel: number;
+
+  /**
    * The index builder that will be used to generate
    * the `"@3dtilesIndex1@"` file for the 3TZ file.
    */
@@ -37,12 +42,15 @@ export class TilesetTarget3tz implements TilesetTarget {
   /**
    * Creates a new instance
    *
-   * @param compressionMethod - The compression method
+   * @param [compressionMethod=CompressionMethod.DEFLATE] The compression method
+   * @param [compressionLevel=0] The compression level, in [0, 9]
    */
   constructor(
-    compressionMethod: CompressionMethod = CompressionMethod.DEFLATE
+    compressionMethod: CompressionMethod = CompressionMethod.DEFLATE,
+    compressionLevel: number = 0
   ) {
     this.compressionMethod = compressionMethod;
+    this.compressionLevel = compressionLevel;
     this.indexBuilder = new IndexBuilder();
   }
 
@@ -95,7 +103,7 @@ export class TilesetTarget3tz implements TilesetTarget {
     // not a complete, robust ZIP reader.
     const options: ZipWriterAddDataOptions = {
       compressionMethod: this.compressionMethod,
-      level: 0,
+      level: this.compressionLevel,
       extendedTimestamp: false,
     };
     const entryMetadata = await this.zipWriter.add(
