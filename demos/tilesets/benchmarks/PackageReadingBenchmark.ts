@@ -10,6 +10,13 @@ import { TilesetSource3dtiles } from "3d-tiles-tools";
 import { BenchmarkUtils } from "./BenchmarkUtils";
 import { Arrays } from "./Arrays";
 
+import { Loggers } from "3d-tiles-tools";
+const logger = Loggers.get("demos/benchmarks");
+
+// A compile-time flag indicating whether .3dtiles
+// should be included in the test
+const RUN_3DTILES = false;
+
 /**
  * Reads all entries from the given source, repeatedly and in random
  * order, printing timing information.
@@ -24,6 +31,9 @@ async function readTilesetSource(
   fullInputFileName: string,
   configString: string
 ) {
+  const messageA = util.format("Reading %s ...", configString);
+  logger.info(messageA);
+
   let beforeMs = 0;
   await tilesetSource.open(fullInputFileName);
 
@@ -48,18 +58,18 @@ async function readTilesetSource(
   await tilesetSource.close();
   const afterMs = performance.now();
   const durationMs = afterMs - beforeMs;
-  const message = util.format(
+  const messageB = util.format(
     "Reading %s DONE (%f passes, %f bytes total), duration %f ms",
     configString,
     passes,
     totalBytes,
     durationMs
   );
-  console.log(message);
+  logger.info(messageB);
 }
 
 async function run() {
-  console.log("Running test");
+  logger.info("Running test");
 
   const configs = BenchmarkUtils.createBenchmarkConfigs();
 
@@ -79,15 +89,17 @@ async function run() {
       "3TZ     " + configString
     );
 
-    const tilesetSource3dtiles = new TilesetSource3dtiles();
-    await readTilesetSource(
-      tilesetSource3dtiles,
-      inputFilePrefix + ".3dtiles",
-      "3DTILES " + configString
-    );
+    if (RUN_3DTILES) {
+      const tilesetSource3dtiles = new TilesetSource3dtiles();
+      await readTilesetSource(
+        tilesetSource3dtiles,
+        inputFilePrefix + ".3dtiles",
+        "3DTILES " + configString
+      );
+    }
   }
 
-  console.log("Running test DONE");
+  logger.info("Running test DONE");
 }
 
 void run();
