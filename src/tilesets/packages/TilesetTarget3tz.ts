@@ -43,11 +43,11 @@ export class TilesetTarget3tz implements TilesetTarget {
    * Creates a new instance
    *
    * @param [compressionMethod=CompressionMethod.DEFLATE] The compression method
-   * @param [compressionLevel=0] The compression level, in [0, 9]
+   * @param [compressionLevel=6] The compression level, in [0, 9]
    */
   constructor(
     compressionMethod: CompressionMethod = CompressionMethod.DEFLATE,
-    compressionLevel: number = 0
+    compressionLevel: number = 6
   ) {
     this.compressionMethod = compressionMethod;
     this.compressionLevel = compressionLevel;
