@@ -1,0 +1,24 @@
+{
+  "asset" : {
+    "version" : "1.1"
+  },
+  "geometricError" : 4.0,
+  "root" : {
+    "boundingVolume" : {
+      "box" : [ 0.5, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.5 ]
+    },
+    "geometricError" : 2.0,
+    "refine" : "REPLACE",
+    "content" : {
+      "uri" : "../content/{level}/{x}/{y}/{z}.glb"
+    },
+    "implicitTiling" : {
+      "subdivisionScheme" : "OCTREE",
+      "subtreeLevels" : 2,
+      "availableLevels" : 2,
+      "subtrees" : {
+        "uri" : "subtrees/{level}.{x}.{y}.{z}.subtree"
+      }
+    }
+  }
+}
