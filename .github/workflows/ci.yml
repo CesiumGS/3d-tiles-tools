@@ -8,9 +8,18 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["20.19.0", "26.x"]
     steps:
     - name: Check out repository
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
+
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
 
     - name: Run npm install
       run: |
@@ -27,6 +36,9 @@ jobs:
     - name: Run build
       run: |
         npm run build
+
+    - name: Run CLI smoke test
+      run: node build/src/cli.mjs --help
 
     - name: Run tests
       run: |
