@@ -9,6 +9,7 @@ import { Content } from "../../structure";
 import { Schema } from "../../structure";
 
 import { TilesetSourceResourceResolver } from "../../tilesets";
+import { Contents } from "../../tilesets";
 import { Tiles } from "../../tilesets";
 import { TraversedTile } from "../../tilesets";
 import { TilesetTraverser } from "../../tilesets";
@@ -326,7 +327,13 @@ export class BasicTilesetProcessor extends TilesetProcessor {
         // implicit tiling root (which are template URIs)
         const contents = Tiles.getContents(tile);
         for (const content of contents) {
-          content.uri = uriProcessor(content.uri);
+          const contentUri = Contents.getUri(content);
+          if (contentUri === undefined) {
+            throw new Error(
+              "Tile content has neither 'uri' nor legacy 'url' property"
+            );
+          }
+          content.uri = uriProcessor(contentUri);
         }
       }
     };
@@ -431,7 +438,12 @@ export class BasicTilesetProcessor extends TilesetProcessor {
       // Resolve the content URI against the base path, to
       // obtain the full URI (which is still relative to
       // the directory of the "root" tileset)
-      const sourceContentUri = content.uri;
+      const sourceContentUri = Contents.getUri(content);
+      if (sourceContentUri === undefined) {
+        throw new Error(
+          "Tile content has neither 'uri' nor legacy 'url' property"
+        );
+      }
       const fullSourceContentUri = Paths.join(basePath, sourceContentUri);
 
       let fullTargetContentUri: string | undefined;
@@ -587,6 +599,7 @@ export class BasicTilesetProcessor extends TilesetProcessor {
       const contentUri = contentUris[0];
       if (tile.content) {
         tile.content.uri = contentUri;
+        delete (tile.content as any).url;
       } else {
         const content = {
           uri: contentUri,

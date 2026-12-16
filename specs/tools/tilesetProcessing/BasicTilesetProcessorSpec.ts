@@ -26,6 +26,11 @@ const externalInput =
 const externalOutput =
   SPECS_DATA_BASE_DIRECTORY + "/output/tilesetProcessing/externalProcessing";
 
+const legacyContentUrlInput =
+  SPECS_DATA_BASE_DIRECTORY + "/tilesetProcessing/legacyContentUrl";
+const legacyContentUrlOutput =
+  SPECS_DATA_BASE_DIRECTORY + "/output/tilesetProcessing/legacyContentUrl";
+
 const overwrite = true;
 
 /**
@@ -120,6 +125,37 @@ describe("BasicTilesetProcessor on explicit input", function () {
     actualOutputFiles.sort();
     expectedOutputFiles.sort();
     expect(actualOutputFiles).toEqual(expectedOutputFiles);
+  });
+
+  it("processTileContentEntries supports legacy content.url", async function () {
+    const tilesetProcessor = new BasicTilesetProcessor();
+    await tilesetProcessor.begin(
+      legacyContentUrlInput,
+      legacyContentUrlOutput,
+      overwrite
+    );
+    const specEntryProcessor = new SpecEntryProcessor();
+    await tilesetProcessor.processTileContentEntries(
+      specEntryProcessor.processUri,
+      specEntryProcessor.processEntry
+    );
+    await tilesetProcessor.end();
+
+    expect(specEntryProcessor.processedKeys).toEqual(["tileA.b3dm"]);
+
+    const expectedOutputFiles = ["PROCESSED_tileA.b3dm", "tileset.json"];
+    const actualOutputFiles = SpecHelpers.collectRelativeFileNames(
+      legacyContentUrlOutput
+    );
+    actualOutputFiles.sort();
+    expectedOutputFiles.sort();
+    expect(actualOutputFiles).toEqual(expectedOutputFiles);
+
+    const outputTileset = SpecHelpers.readJsonUnchecked(
+      Paths.join(legacyContentUrlOutput, "tileset.json")
+    );
+    expect(outputTileset.root.content.uri).toEqual("PROCESSED_tileA.b3dm");
+    expect(outputTileset.root.content.url).toBeUndefined();
   });
 
   it("processTileContentEntries processes the tile content entries for external tilesets", async function () {
