@@ -1,6 +1,4 @@
 import fs from "fs";
-import zlib from "zlib";
-import * as zstd from "zstd-napi";
 
 import { defined } from "../../base";
 import { Iterables } from "../../base";
@@ -12,6 +10,7 @@ import { TilesetError } from "../tilesetData/TilesetError";
 import { IndexEntry } from "./IndexEntry";
 import { ArchiveFunctions3tz } from "./ArchiveFunctions3tz";
 import { CompressionMethod } from "./CompressionMethod";
+import { Compression } from "./Compression";
 
 import { Loggers } from "../../base";
 const logger = Loggers.get("TilesetSource3tz");
@@ -45,10 +44,6 @@ export class TilesetSource3tz implements TilesetSource {
     this.zipIndex = undefined;
   }
 
-  getZipIndex(): IndexEntry[] | undefined {
-    return this.zipIndex;
-  }
-
   /** {@inheritDoc TilesetSource.open} */
   async open(fullInputName: string) {
     if (defined(this.fd)) {
@@ -69,6 +64,15 @@ export class TilesetSource3tz implements TilesetSource {
     );
   }
 
+  /**
+   * Returns an iterable over all keys (file names) that appear in
+   * the ZIP file that the given file descriptor points to, based
+   * on the given set of ZIP index entries
+   *
+   * @param fd - The file descriptor
+   * @param zipIndex - The ZIP index
+   * @returns The iterable
+   */
   private static createKeysIterable(
     fd: number,
     zipIndex: IndexEntry[]
@@ -101,11 +105,11 @@ export class TilesetSource3tz implements TilesetSource {
       return entry.data;
     }
     if (compressionMethod === CompressionMethod.DEFLATE) {
-      const inflatedData = zlib.inflateRawSync(entry.data);
+      const inflatedData = Compression.uncompressDeflate(entry.data);
       return inflatedData;
     }
     if (compressionMethod === CompressionMethod.ZSTD) {
-      const inflatedData = zstd.decompress(entry.data);
+      const inflatedData = Compression.uncompressZstd(entry.data);
       return inflatedData;
     }
     LogMessages.warnOnce(

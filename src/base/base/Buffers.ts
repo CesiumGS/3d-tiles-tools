@@ -129,6 +129,45 @@ export class Buffers {
   }
 
   /**
+   * Returns whether the first bytes of the given buffer indicate
+   * that it contains data that was compressed with ZLIB
+   *
+   * @param buffer - The buffer
+   * @returns Whether the buffer contains GZIPed data
+   */
+  static isZlibCompressed(buffer: Buffer): boolean {
+    if (buffer.length < 2) {
+      return false;
+    }
+    // See https://datatracker.ietf.org/doc/html/rfc1950#section-2.2
+    const cmf = buffer[0];
+    const flg = buffer[1];
+    const cm = cmf & 0x0f;
+    const cinfo = cmf >> 4;
+    const isDivBy31 = ((cmf << 8) | flg) % 31 === 0;
+    return cm === 8 && cinfo <= 7 && isDivBy31;
+  }
+
+  /**
+   * Returns whether the first bytes of the given buffer indicate
+   * that it contains data that was compressed with ZSTD (ZStandard)
+   *
+   * @param buffer - The buffer
+   * @returns Whether the buffer contains ZSTD compressed data
+   */
+  static isZstdCompressed(buffer: Buffer): boolean {
+    if (buffer.length < 4) {
+      return false;
+    }
+    return (
+      buffer[0] === 0x28 &&
+      buffer[1] === 0xb5 &&
+      buffer[2] === 0x2f &&
+      buffer[3] === 0xfd
+    );
+  }
+
+  /**
    * Returns whether the data in the given buffer is probably JSON.
    *
    * This does a best-effort approach of detecting whether the data

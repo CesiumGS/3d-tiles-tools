@@ -8,6 +8,7 @@ import { TilesetError } from "../tilesetData/TilesetError";
 
 import { TableStructure } from "./TableStructureValidator";
 import { TableStructureValidator } from "./TableStructureValidator";
+import { Compression } from "./Compression";
 
 /**
  * Implementation of a TilesetSource based on a 3DTILES (SQLITE3 database)
@@ -76,10 +77,12 @@ export class TilesetSource3dtiles implements TilesetSource {
     }
     const selection = this.db.prepare("SELECT * FROM media WHERE key = ?");
     const row = selection.get(key) as any;
-    if (row) {
-      return row.content;
+    if (!row) {
+      return undefined;
     }
-    return undefined;
+    const content = row.content;
+    const result = Compression.uncompressOptional(content);
+    return result;
   }
 
   /** {@inheritDoc TilesetSource.close} */
