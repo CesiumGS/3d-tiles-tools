@@ -20,7 +20,7 @@ export class TilesetSourceResourceResolver implements ResourceResolver {
 
   /** {@inheritDoc ResourceResolver.resolveUri} */
   resolveUri(uri: string): string {
-    const resolved = Paths.join(this._basePath, uri);
+    const resolved = Paths.join(this._basePath, decodeURIComponent(uri));
     return resolved;
   }
 
