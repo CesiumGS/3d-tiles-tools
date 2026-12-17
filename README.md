@@ -268,6 +268,14 @@ Convert an i3dm file into a glTF asset that uses glTF extensions to represent th
 npx 3d-tiles-tools convertI3dmToGlb -i ./data/example.i3dm -o ./data/example.glb
 ```
 
+#### convertCmptToGlb
+
+Convert a cmpt file into a single glTF asset that uses glTF extensions to represent the batch- and feature table information of its inner tiles.
+
+```
+npx 3d-tiles-tools convertCmptToGlb -i ./data/example.cmpt -o ./data/example.glb
+```
+
 
 #### optimizeB3dm
 
