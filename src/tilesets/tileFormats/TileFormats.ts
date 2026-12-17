@@ -175,8 +175,7 @@ export class TileFormats {
     // be reviewed:
     if (magic === "b3dm") {
       if (featureTableJson.BATCH_LENGTH === undefined) {
-        featureTableJson.BATCH_LENGTH =
-          tileDataLayout.legacyBatchLength ?? 0;
+        featureTableJson.BATCH_LENGTH = tileDataLayout.legacyBatchLength ?? 0;
       }
     }
 
