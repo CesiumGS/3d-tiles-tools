@@ -203,6 +203,15 @@ function parseToolArgs(a: string[]) {
       }
     )
     .command(
+      "convertCmptToGlb",
+      "Convert a cmpt file into a single glTF asset that uses glTF extensions " +
+        "to represent the batch- and feature table information of its inner tiles.",
+      {
+        i: inputStringDefinition,
+        o: outputStringDefinition,
+      }
+    )
+    .command(
       "optimizeB3dm",
       "Pass the input b3dm through gltf-pipeline. To pass options to gltf-pipeline, " +
         "place them after --options. (--options -h for gltf-pipeline help)",
@@ -555,6 +564,8 @@ async function runCommand(command: string, toolArgs: any, optionArgs: any) {
     await ToolsMain.convertPntsToGlb(input, output, force);
   } else if (command === "convertI3dmToGlb") {
     await ToolsMain.convertI3dmToGlb(input, output, force);
+  } else if (command === "convertCmptToGlb") {
+    await ToolsMain.convertCmptToGlb(input, output, force);
   } else if (command === "glbToB3dm") {
     await ToolsMain.glbToB3dm(input, output, force);
   } else if (command === "glbToI3dm") {
