@@ -111,6 +111,28 @@ export class ToolsMain {
     logger.debug(`Executing convertI3dmToGlb DONE`);
   }
 
+  static async convertCmptToGlb(input: string, output: string, force: boolean) {
+    logger.debug(`Executing convertCmptToGlb`);
+    logger.debug(`  input: ${input}`);
+    logger.debug(`  output: ${output}`);
+    logger.debug(`  force: ${force}`);
+
+    ToolsMain.ensureCanWrite(output, force);
+    const inputBuffer = fs.readFileSync(input);
+
+    // Prepare the resolver for external GLBs in I3DM or B3DM content
+    const externalResourceResolver = ToolsMain.createResolver(input);
+    const gltfUpAxis = "Y";
+    const outputBuffer = await TileFormatsMigration.convertCmptToGlb(
+      inputBuffer,
+      externalResourceResolver,
+      gltfUpAxis
+    );
+    fs.writeFileSync(output, outputBuffer);
+
+    logger.debug(`Executing convertCmptToGlb DONE`);
+  }
+
   static async i3dmToGlb(input: string, output: string, force: boolean) {
     logger.debug(`Executing i3dmToGlb`);
     logger.debug(`  input: ${input}`);
