@@ -165,7 +165,7 @@ export class TileFormats {
       tileDataLayout.payload.end
     );
 
-    let featureTableJson = Buffers.getJson(featureTableJsonBuffer);
+    const featureTableJson = Buffers.getJson(featureTableJsonBuffer);
     const batchTableJson = Buffers.getJson(batchTableJsonBuffer);
 
     // Apparently, this is another aspect of the legacy format handling:
@@ -174,10 +174,8 @@ export class TileFormats {
     // somehow else. So it is inserted here in a way that may have to
     // be reviewed:
     if (magic === "b3dm") {
-      if (Object.keys(featureTableJson).length === 0) {
-        featureTableJson = {
-          BATCH_LENGTH: tileDataLayout.legacyBatchLength,
-        };
+      if (featureTableJson.BATCH_LENGTH === undefined) {
+        featureTableJson.BATCH_LENGTH = tileDataLayout.legacyBatchLength ?? 0;
       }
     }
 

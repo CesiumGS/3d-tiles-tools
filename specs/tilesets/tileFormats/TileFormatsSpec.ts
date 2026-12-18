@@ -86,6 +86,16 @@ describe("TileFormats", function () {
     expect(tileData.payload.length).toBe(8944);
   });
 
+  it("adds BATCH_LENGTH 0 for B3DM with an empty feature table JSON", function () {
+    const p = SPECS_DATA_BASE_DIRECTORY + "/legacyB3dmWithoutFeatureTable.b3dm";
+    const tileDataBuffer = fs.readFileSync(p);
+
+    const tileData = TileFormats.readTileData(tileDataBuffer);
+    expect(tileData.header.magic).toBe("b3dm");
+    expect(tileData.featureTable.json.BATCH_LENGTH).toBe(0);
+    expect(tileData.batchTable.json).toEqual({});
+  });
+
   it("reads I3DM from a buffer", function () {
     const p = SPECS_DATA_BASE_DIRECTORY + "/contentTypes/content.i3dm";
     const tileDataBuffer = fs.readFileSync(p);
