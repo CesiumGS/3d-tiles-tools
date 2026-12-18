@@ -1969,6 +1969,7 @@ export class TilesetCombiner {
 
 // @internal
 export class TilesetConverter {
+    static checkReferencedUris(tilesetSource: TilesetSource, tilesetSourceJsonFileName: string, sourceKeys?: Set<string>): Promise<string[]>;
     static convert(tilesetSourceName: string, tilesetSourceJsonFileName: string | undefined, tilesetTargetName: string, overwrite: boolean): Promise<void>;
     static convertData(tilesetSource: TilesetSource, tilesetSourceJsonFileName: string, tilesetTarget: TilesetTarget, tilesetTargetJsonFileName: string): Promise<void>;
 }

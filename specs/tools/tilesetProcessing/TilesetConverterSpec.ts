@@ -1,4 +1,5 @@
 import { TilesetConverter } from "../../../src/tools";
+import { TilesetSources } from "../../../src/tilesets";
 
 import { SpecHelpers } from "../../SpecHelpers";
 
@@ -241,5 +242,83 @@ describe("TilesetConverter", function () {
       output,
       overwrite
     );
+  });
+
+  it("reports the URIs that refer to locations outside of the input", async function () {
+    const tilesetSource = await TilesetSources.createAndOpen(
+      inputBaseDir + "outside/tiles/"
+    );
+    try {
+      const unresolvedUris = await TilesetConverter.checkReferencedUris(
+        tilesetSource,
+        "tileset.json"
+      );
+      expect(unresolvedUris).toEqual([
+        "../models/a.b3dm",
+        "missing.b3dm",
+        "../../models/b.b3dm",
+      ]);
+    } finally {
+      await tilesetSource.close();
+    }
+  });
+
+  it("reports template URIs that refer to locations outside of the input", async function () {
+    const tilesetSource = await TilesetSources.createAndOpen(
+      inputBaseDir + "outside/tiles/"
+    );
+    try {
+      const unresolvedUris = await TilesetConverter.checkReferencedUris(
+        tilesetSource,
+        "implicit.json"
+      );
+      expect(unresolvedUris).toEqual(["../content/{level}/{x}/{y}/{z}.glb"]);
+    } finally {
+      await tilesetSource.close();
+    }
+  });
+
+  it("reports no URIs for a tileset with external tilesets that are all part of the input", async function () {
+    const tilesetSource = await TilesetSources.createAndOpen(
+      SPECS_DATA_BASE_DIRECTORY + "/TilesetOfTilesetsWithUris/"
+    );
+    try {
+      const unresolvedUris = await TilesetConverter.checkReferencedUris(
+        tilesetSource,
+        "tileset.json"
+      );
+      expect(unresolvedUris).toEqual([]);
+    } finally {
+      await tilesetSource.close();
+    }
+  });
+
+  it("converts file with references outside of the input to 3TZ and does not include the outside content", async function () {
+    const input = inputBaseDir + "outside/tiles/tileset.json";
+    const output = outputBaseDir + "outside.3tz";
+    const inputTilesetJsonFileName = undefined;
+    await TilesetConverter.convert(
+      input,
+      inputTilesetJsonFileName,
+      output,
+      overwrite
+    );
+    const tilesetSource = await TilesetSources.createAndOpen(output);
+    try {
+      const keys: string[] = [];
+      for await (const key of await tilesetSource.getKeys()) {
+        keys.push(key);
+      }
+      keys.sort();
+      expect(keys).toEqual([
+        "external/inside.b3dm",
+        "external/tileset.json",
+        "implicit.json",
+        "inside.b3dm",
+        "tileset.json",
+      ]);
+    } finally {
+      await tilesetSource.close();
+    }
   });
 });
