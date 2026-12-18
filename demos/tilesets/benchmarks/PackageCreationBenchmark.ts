@@ -9,6 +9,13 @@ import { TilesetTarget3tz } from "3d-tiles-tools";
 
 import { BenchmarkUtils } from "./BenchmarkUtils";
 
+import { Loggers } from "3d-tiles-tools";
+const logger = Loggers.get("demos/benchmarks");
+
+// A compile-time flag indicating whether .3dtiles
+// should be included in the test
+const RUN_3DTILES = false;
+
 /**
  * Adds the given entries to the given tileset target,
  * printing timing information.
@@ -25,6 +32,8 @@ async function fillTilesetTarget(
   entries: Iterable<TilesetEntry>,
   configString: string
 ) {
+  const messageA = util.format("Creating %s ...", configString);
+  logger.info(messageA);
   const beforeMs = performance.now();
   await tilesetTarget.begin(fullOutputFileName, true);
   await tilesetTarget.addEntry(
@@ -39,16 +48,16 @@ async function fillTilesetTarget(
   await tilesetTarget.end();
   const afterMs = performance.now();
   const durationMs = afterMs - beforeMs;
-  const message = util.format(
+  const messageB = util.format(
     "Creating %s DONE, duration %f ms",
     configString,
     durationMs
   );
-  console.log(message);
+  logger.info(messageB);
 }
 
 async function run() {
-  console.log("Running test");
+  logger.info("Running test");
 
   const configs = BenchmarkUtils.createBenchmarkConfigs();
 
@@ -61,7 +70,10 @@ async function run() {
     const configString = BenchmarkUtils.createConfigString(config);
     const outputFilePrefix = outputDirectory + configString;
 
-    const tilesetTarget3tz = new TilesetTarget3tz();
+    const tilesetTarget3tz = new TilesetTarget3tz(
+      config.compressionMethod,
+      config.compressionLevel
+    );
     await fillTilesetTarget(
       tilesetTarget3tz,
       outputFilePrefix + ".3tz",
@@ -69,16 +81,18 @@ async function run() {
       "3TZ            " + configString
     );
 
-    const tilesetTarget3dtiles = new TilesetTarget3dtiles();
-    await fillTilesetTarget(
-      tilesetTarget3dtiles,
-      outputFilePrefix + ".3dtiles",
-      BenchmarkUtils.createDummyEntriesIterable(config),
-      "3DTILES        " + configString
-    );
+    if (RUN_3DTILES) {
+      const tilesetTarget3dtiles = new TilesetTarget3dtiles();
+      await fillTilesetTarget(
+        tilesetTarget3dtiles,
+        outputFilePrefix + ".3dtiles",
+        BenchmarkUtils.createDummyEntriesIterable(config),
+        "3DTILES        " + configString
+      );
+    }
   }
 
-  console.log("Running test DONE");
+  logger.info("Running test DONE");
 }
 
 void run();
