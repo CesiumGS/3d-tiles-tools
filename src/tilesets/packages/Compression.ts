@@ -1,7 +1,8 @@
 import zlib from "zlib";
-import * as zstd from "zstd-napi";
+import { Compressor } from "zstd-napi";
+import { Decompressor } from "zstd-napi";
 
-import { Buffers } from "../../base/base/Buffers";
+import { Buffers } from "../../base";
 
 /**
  * Utility methods for compression based on buffers.
@@ -90,7 +91,8 @@ export class Compression {
    * @returns The result
    */
   static uncompressZstd(buffer: Buffer): Buffer {
-    const result = zstd.decompress(buffer);
+    const decompressor = new Decompressor();
+    const result = decompressor.decompress(buffer);
     return result;
   }
 
@@ -102,9 +104,11 @@ export class Compression {
    * @returns The result
    */
   static compressZstd(buffer: Buffer, level: number): Buffer {
-    const result = zstd.compress(buffer, {
+    const compressor = new Compressor();
+    compressor.setParameters({
       compressionLevel: level,
     });
+    const result = compressor.compress(buffer);
     return result;
   }
 
