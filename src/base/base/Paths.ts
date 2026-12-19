@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { DataError } from "./DataError";
 
 /**
  * Utility methods related to paths.
@@ -20,10 +21,15 @@ export class Paths {
    * and all its parent directories if necessary.
    *
    * @param directory - The directory
+   * @throws {@link DataError} If the directory cannot be created
    */
   static ensureDirectoryExists(directory: string): void {
-    if (!fs.existsSync(directory)) {
-      fs.mkdirSync(directory, { recursive: true });
+    try {
+      if (!fs.existsSync(directory)) {
+        fs.mkdirSync(directory, { recursive: true });
+      }
+    } catch (error) {
+      throw new DataError(`${error}`);
     }
   }
 

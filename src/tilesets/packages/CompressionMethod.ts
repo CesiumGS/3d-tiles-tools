@@ -23,4 +23,9 @@ export enum CompressionMethod {
    * Zstandard (zstd) Compression
    */
   ZSTD = 93,
+
+  /**
+   * Zstandard (zstd) Compression (legacy)
+   */
+  ZSTD_LEGACY = 20,
 }

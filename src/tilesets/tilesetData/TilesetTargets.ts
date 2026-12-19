@@ -2,13 +2,14 @@ import path from "path";
 
 import { TilesetTarget3tz } from "../packages/TilesetTarget3tz";
 import { TilesetTarget3dtiles } from "../packages/TilesetTarget3dtiles";
+import { Compression } from "../packages/Compression";
 
 import { TilesetTarget } from "./TilesetTarget";
 import { TilesetError } from "./TilesetError";
 import { TilesetTargetFs } from "./TilesetTargetFs";
-
-import { Compression, Loggers } from "../../base";
 import { TilesetTargetWrapper } from "./TilesetTargetWrapper";
+
+import { Loggers } from "../../base";
 const logger = Loggers.get("tilesetData");
 
 /**

@@ -2,9 +2,10 @@ import { Database } from "better-sqlite3";
 import DatabaseConstructor from "better-sqlite3";
 
 import { Iterables } from "../../base";
+import { DeveloperError } from "../../base";
+import { DataError } from "../../base";
 
 import { TilesetSource } from "../tilesetData/TilesetSource";
-import { TilesetError } from "../tilesetData/TilesetError";
 
 import { TableStructure } from "./TableStructureValidator";
 import { TableStructureValidator } from "./TableStructureValidator";
@@ -32,7 +33,7 @@ export class TilesetSource3dtiles implements TilesetSource {
   /** {@inheritDoc TilesetSource.open} */
   async open(fullInputName: string): Promise<void> {
     if (this.db) {
-      throw new TilesetError("Database already opened");
+      throw new DeveloperError("Database already opened");
     }
     this.db = new DatabaseConstructor(fullInputName);
 
@@ -52,14 +53,14 @@ export class TilesetSource3dtiles implements TilesetSource {
     const message = TableStructureValidator.validate(this.db, tableStructure);
     if (message) {
       await this.close();
-      throw new TilesetError(message);
+      throw new DataError(message);
     }
   }
 
   /** {@inheritDoc TilesetSource.getKeys} */
   async getKeys(): Promise<AsyncIterable<string>> {
     if (!this.db) {
-      throw new TilesetError("Source is not opened. Call 'open' first.");
+      throw new DeveloperError("Source is not opened. Call 'open' first.");
     }
     const selection = this.db.prepare("SELECT * FROM media");
     const iterable = {

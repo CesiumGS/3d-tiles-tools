@@ -1,19 +1,16 @@
 import fs from "fs";
 
 import { defined } from "../../base";
+import { DataError } from "../../base";
+import { DeveloperError } from "../../base";
 import { Iterables } from "../../base";
-import { LogMessages } from "../../base";
 
 import { TilesetSource } from "../tilesetData/TilesetSource";
-import { TilesetError } from "../tilesetData/TilesetError";
 
 import { IndexEntry } from "./IndexEntry";
 import { ArchiveFunctions3tz } from "./ArchiveFunctions3tz";
 import { CompressionMethod } from "./CompressionMethod";
 import { Compression } from "./Compression";
-
-import { Loggers } from "../../base";
-const logger = Loggers.get("TilesetSource3tz");
 
 /**
  * Implementation of a TilesetSource based on a 3TZ file.
@@ -47,17 +44,21 @@ export class TilesetSource3tz implements TilesetSource {
   /** {@inheritDoc TilesetSource.open} */
   async open(fullInputName: string) {
     if (defined(this.fd)) {
-      throw new TilesetError("Source already opened");
+      throw new DeveloperError("Source already opened");
     }
 
-    this.fd = fs.openSync(fullInputName, "r");
+    try {
+      this.fd = fs.openSync(fullInputName, "r");
+    } catch (error) {
+      throw new DataError(`${error}`);
+    }
     this.zipIndex = ArchiveFunctions3tz.readZipIndex(this.fd);
   }
 
   /** {@inheritDoc TilesetSource.getKeys} */
   async getKeys(): Promise<AsyncIterable<string>> {
     if (!defined(this.fd) || !this.zipIndex) {
-      throw new TilesetError("Source is not opened. Call 'open' first.");
+      throw new DeveloperError("Source is not opened. Call 'open' first.");
     }
     return Iterables.makeAsync(
       TilesetSource3tz.createKeysIterable(this.fd, this.zipIndex)
@@ -93,7 +94,7 @@ export class TilesetSource3tz implements TilesetSource {
   /** {@inheritDoc TilesetSource.getValue} */
   async getValue(key: string): Promise<Buffer | undefined> {
     if (!defined(this.fd) || !this.zipIndex) {
-      throw new TilesetError("Source is not opened. Call 'open' first.");
+      throw new DeveloperError("Source is not opened. Call 'open' first.");
     }
     const entry = ArchiveFunctions3tz.readEntry(this.fd, this.zipIndex, key);
     if (!entry) {
@@ -108,24 +109,26 @@ export class TilesetSource3tz implements TilesetSource {
       const inflatedData = Compression.uncompressDeflate(entry.data);
       return inflatedData;
     }
-    if (compressionMethod === CompressionMethod.ZSTD) {
+    if (
+      compressionMethod === CompressionMethod.ZSTD ||
+      compressionMethod === CompressionMethod.ZSTD_LEGACY
+    ) {
       const inflatedData = Compression.uncompressZstd(entry.data);
       return inflatedData;
     }
-    LogMessages.warnOnce(
-      logger,
-      "tilesets/packages/TilesetSource3tz/unsupported-compression-method",
-      `Unsupported compression method: ${compressionMethod}`
-    );
-    return entry.data;
+    throw new DataError(`Unsupported compression method: ${compressionMethod}`);
   }
 
   /** {@inheritDoc TilesetSource.close} */
   async close() {
     if (!defined(this.fd) || !this.zipIndex) {
-      throw new TilesetError("Source is not opened. Call 'open' first.");
+      throw new DeveloperError("Source is not opened. Call 'open' first.");
     }
-    fs.closeSync(this.fd);
+    try {
+      fs.closeSync(this.fd);
+    } catch (error) {
+      throw new DataError(`${error}`);
+    }
 
     this.fd = undefined;
     this.zipIndex = undefined;

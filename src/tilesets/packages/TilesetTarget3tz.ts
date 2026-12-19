@@ -5,8 +5,9 @@ import { Uint8ArrayReader } from "@zip.js/zip.js";
 import { ZipWriter } from "@zip.js/zip.js";
 import { ZipWriterAddDataOptions } from "@zip.js/zip.js";
 
+import { DeveloperError } from "../../base";
+
 import { TilesetTarget } from "../tilesetData/TilesetTarget";
-import { TilesetError } from "../tilesetData/TilesetError";
 
 import { IndexBuilder } from "./IndexBuilder";
 import { CompressionMethod } from "./CompressionMethod";
@@ -60,7 +61,7 @@ export class TilesetTarget3tz implements TilesetTarget {
       if (overwrite) {
         fs.unlinkSync(fullOutputName);
       } else {
-        throw new TilesetError("File already exists: " + fullOutputName);
+        throw new DeveloperError("File already exists: " + fullOutputName);
       }
     } else {
       const directory = path.dirname(fullOutputName);
@@ -69,7 +70,7 @@ export class TilesetTarget3tz implements TilesetTarget {
       }
     }
     if (this.zipWriter) {
-      throw new TilesetError("Target already opened");
+      throw new DeveloperError("Target already opened");
     }
     ZipUtils.ensureInitialized();
 
@@ -94,7 +95,7 @@ export class TilesetTarget3tz implements TilesetTarget {
   /** {@inheritDoc TilesetTarget.addEntry} */
   async addEntry(key: string, content: Buffer): Promise<void> {
     if (!this.zipWriter) {
-      throw new TilesetError("Target is not opened. Call 'begin' first.");
+      throw new DeveloperError("Target is not opened. Call 'begin' first.");
     }
 
     // The options for adding the entry.
@@ -117,7 +118,7 @@ export class TilesetTarget3tz implements TilesetTarget {
   /** {@inheritDoc TilesetTarget.end} */
   async end() {
     if (!this.zipWriter) {
-      throw new TilesetError("Target is not opened. Call 'begin' first.");
+      throw new DeveloperError("Target is not opened. Call 'begin' first.");
     }
 
     // Create the index data, and add it as the LAST entry of the ZIP,

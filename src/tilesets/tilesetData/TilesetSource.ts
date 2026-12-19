@@ -12,7 +12,8 @@ export interface TilesetSource {
    *
    * @param fullInputName - The full input file- or directory name
    *
-   * @throws {@link TilesetError} If the input cannot be opened
+   * @throws {@link DeveloperError} If the input was already opened
+   * @throws {@link DataError} If the input cannot be opened
    */
   open(fullInputName: string): Promise<void>;
 
@@ -20,7 +21,8 @@ export interface TilesetSource {
    * Returns an iterable over all keys of this source
    *
    * @returns The iterable
-   * @throws {@link TilesetError} If `open` was not called yet
+   * @throws {@link DeveloperError} If `open` was not called yet
+   * @throws {@link DataError} If the input data could not be read
    */
   getKeys(): Promise<AsyncIterable<string>>;
 
@@ -30,14 +32,16 @@ export interface TilesetSource {
    * @param key - The key for the entry
    * @returns A buffer containing the data for the specified key, or
    * `undefined` if there is no entry for the given key
-   * @throws {@link TilesetError} If `open` was not called yet
+   * @throws {@link DeveloperError} If `open` was not called yet
+   * @throws {@link DataError} If the input data could not be read
    */
   getValue(key: string): Promise<Buffer | undefined>;
 
   /**
    * Close this source
    *
-   * @throws {@link TilesetError} If `open` was not called yet
+   * @throws {@link DeveloperError} If `open` was not called yet
+   * @throws {@link DataError} If the input cannot be closed
    */
   close(): Promise<void>;
 }

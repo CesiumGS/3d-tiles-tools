@@ -2,10 +2,11 @@ import fs from "fs";
 import path from "path";
 
 import { Paths } from "../../base";
+import { DataError } from "../../base";
 import { Iterables } from "../../base";
+import { DeveloperError } from "../../base";
 
 import { TilesetSource } from "./TilesetSource";
-import { TilesetError } from "./TilesetError";
 
 /**
  * Implementation of a TilesetSource based on a directory
@@ -29,7 +30,7 @@ export class TilesetSourceFs implements TilesetSource {
   /** {@inheritDoc TilesetSource.open} */
   async open(fullInputName: string) {
     if (this.fullInputName) {
-      throw new TilesetError("Source already opened");
+      throw new DeveloperError("Source already opened");
     }
     if (Paths.isDirectory(fullInputName)) {
       this.fullInputName = fullInputName;
@@ -41,7 +42,7 @@ export class TilesetSourceFs implements TilesetSource {
   /** {@inheritDoc TilesetSource.getKeys} */
   async getKeys() {
     if (!this.fullInputName) {
-      throw new TilesetError("Source is not opened. Call 'open' first.");
+      throw new DeveloperError("Source is not opened. Call 'open' first.");
     }
     const files = Iterables.overFiles(this.fullInputName, true);
 
@@ -54,7 +55,7 @@ export class TilesetSourceFs implements TilesetSource {
   /** {@inheritDoc TilesetSource.getValue} */
   async getValue(key: string): Promise<Buffer | undefined> {
     if (!this.fullInputName) {
-      throw new TilesetError("Source is not opened. Call 'open' first.");
+      throw new DeveloperError("Source is not opened. Call 'open' first.");
     }
     const fullFileName = path.join(this.fullInputName, key);
     if (!fs.existsSync(fullFileName)) {
@@ -63,16 +64,15 @@ export class TilesetSourceFs implements TilesetSource {
     try {
       const data = fs.readFileSync(fullFileName);
       return data;
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-      return undefined;
+      throw new DataError(`${error}`);
     }
   }
 
   /** {@inheritDoc TilesetSource.close} */
   async close() {
     if (!this.fullInputName) {
-      throw new TilesetError("Source is not opened. Call 'open' first.");
+      throw new DeveloperError("Source is not opened. Call 'open' first.");
     }
     this.fullInputName = undefined;
   }
