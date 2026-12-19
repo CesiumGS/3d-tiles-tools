@@ -105,16 +105,20 @@ export class TilesetSource3tz implements TilesetSource {
     if (compressionMethod === CompressionMethod.STORE) {
       return entry.data;
     }
-    if (compressionMethod === CompressionMethod.DEFLATE) {
-      const inflatedData = Compression.uncompressDeflate(entry.data);
-      return inflatedData;
-    }
-    if (
-      compressionMethod === CompressionMethod.ZSTD ||
-      compressionMethod === CompressionMethod.ZSTD_LEGACY
-    ) {
-      const inflatedData = Compression.uncompressZstd(entry.data);
-      return inflatedData;
+    try {
+      if (compressionMethod === CompressionMethod.DEFLATE) {
+        const inflatedData = Compression.uncompressDeflate(entry.data);
+        return inflatedData;
+      }
+      if (
+        compressionMethod === CompressionMethod.ZSTD ||
+        compressionMethod === CompressionMethod.ZSTD_LEGACY
+      ) {
+        const inflatedData = Compression.uncompressZstd(entry.data);
+        return inflatedData;
+      }
+    } catch (error) {
+      throw new DataError(`${error}`);
     }
     throw new DataError(`Unsupported compression method: ${compressionMethod}`);
   }
