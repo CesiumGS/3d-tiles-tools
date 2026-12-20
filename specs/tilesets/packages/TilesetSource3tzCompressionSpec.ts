@@ -38,8 +38,8 @@ const testCases = [
 ];
 
 for (const testCase of testCases) {
-  describe(`TilesetSource3tz compression: ${testCase.name}`, function () {
-    it("throws when trying to access it before calling 'open'", async function () {
+  describe(`TilesetSource3tz compression`, function () {
+    it(`behaves as expected for ${testCase.name}`, async function () {
       let actualError: unknown | undefined = undefined;
       try {
         const fullName = BASE_DIRECTORY + testCase.name;
