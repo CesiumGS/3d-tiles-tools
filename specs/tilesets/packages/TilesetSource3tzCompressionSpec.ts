@@ -38,7 +38,7 @@ const testCases = [
 ];
 
 for (const testCase of testCases) {
-  describe(`TilesetSource3tz compression`, function () {
+  describe(`TilesetSource3tz compression: ${testCase.name}`, function () {
     it(`behaves as expected for ${testCase.name}`, async function () {
       let actualError: unknown | undefined = undefined;
       try {
