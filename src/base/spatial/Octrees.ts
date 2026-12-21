@@ -14,7 +14,7 @@ export class Octrees {
    * @returns The number of nodes
    */
   static computeNumberOfNodesForLevels(levels: number) {
-    return ((1 << (levels * 3)) - 1) / (8 - 1);
+    return (8 ** levels - 1) / 7;
   }
 
   /**
