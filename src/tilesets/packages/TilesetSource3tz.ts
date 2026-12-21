@@ -93,7 +93,28 @@ export class TilesetSource3tz implements TilesetSource {
       const inflatedData = zlib.inflateRawSync(entry.data);
       return inflatedData;
     }
-    return entry.data;
+    if (entry.compression_method === 93) {
+      // Indicating Zstandard (ZIP compression method 93)
+      const zstdDecompressSync = (
+        zlib as typeof zlib & {
+          zstdDecompressSync?: (data: Buffer) => Buffer;
+        }
+      ).zstdDecompressSync;
+      if (typeof zstdDecompressSync !== "function") {
+        throw new TilesetError(
+          "Cannot decompress Zstandard-compressed 3TZ entry: " +
+            "this Node.js version does not provide zlib.zstdDecompressSync"
+        );
+      }
+      return zstdDecompressSync(entry.data);
+    }
+    if (entry.compression_method === 0) {
+      // Stored (no compression)
+      return entry.data;
+    }
+    throw new TilesetError(
+      `Unsupported ZIP compression method ${entry.compression_method} for ${key}`
+    );
   }
 
   /** {@inheritDoc TilesetSource.close} */
