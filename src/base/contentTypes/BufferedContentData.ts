@@ -142,7 +142,7 @@ export class BufferedContentData implements ContentData {
       return this._parsedObject;
     }
     try {
-      this._parsedObject = JSON.parse(this._data.toString());
+      this._parsedObject = JSON.parse(this._data.toString("utf8").replace(/^\uFEFF/, ""));
       return this._parsedObject;
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {

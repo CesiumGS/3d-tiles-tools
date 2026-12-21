@@ -140,7 +140,16 @@ export class Buffers {
    * @returns Whether the buffer data is probably JSON data
    */
   static isProbablyJson(buffer: Buffer): boolean {
-    for (let i = 0; i < buffer.length; i++) {
+    let start = 0;
+    if (
+      buffer.length >= 3 &&
+      buffer[0] === 0xef &&
+      buffer[1] === 0xbb &&
+      buffer[2] === 0xbf
+    ) {
+      start = 3;
+    }
+    for (let i = start; i < buffer.length; i++) {
       const c = String.fromCharCode(buffer[i]);
       // NOTE: This regex HAS to be declared here, otherwise the `test`
       // call will randomly return wrong values.
@@ -174,7 +183,8 @@ export class Buffers {
       return {};
     }
     try {
-      return JSON.parse(buffer.toString("utf8"));
+      const jsonString = buffer.toString("utf8").replace(/^\uFEFF/, "");
+      return JSON.parse(jsonString);
     } catch (e) {
       const message = `Could not parse JSON from buffer: ${e}`;
       throw new DataError(message);

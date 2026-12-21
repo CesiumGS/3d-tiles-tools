@@ -166,7 +166,7 @@ export class LazyContentData implements ContentData {
       return this._parsedObject;
     }
     try {
-      this._parsedObject = JSON.parse(data.toString());
+      this._parsedObject = JSON.parse(data.toString("utf8").replace(/^\uFEFF/, ""));
       return this._parsedObject;
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
