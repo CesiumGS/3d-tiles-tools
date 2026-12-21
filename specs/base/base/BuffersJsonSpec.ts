@@ -36,3 +36,18 @@ describe("Buffer::isProbablyJson", function () {
     expect(result).toBeFalse();
   });
 });
+
+describe("Buffer::UTF-8 BOM handling", function () {
+  it("detects a JSON object with a UTF-8 BOM", function () {
+    const buffer = Buffer.from([0xef, 0xbb, 0xbf, ...Buffer.from('{"a":1}')]);
+    expect(Buffers.isProbablyJson(buffer)).toBeTrue();
+  });
+  it("detects a JSON array with a UTF-8 BOM", function () {
+    const buffer = Buffer.from([0xef, 0xbb, 0xbf, ...Buffer.from('  [1,2]')]);
+    expect(Buffers.isProbablyJson(buffer)).toBeTrue();
+  });
+  it("parses JSON with a UTF-8 BOM", function () {
+    const buffer = Buffer.from([0xef, 0xbb, 0xbf, ...Buffer.from('{"a":1}')]);
+    expect(Buffers.getJson(buffer)).toEqual({ a: 1 });
+  });
+});

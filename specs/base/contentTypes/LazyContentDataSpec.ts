@@ -78,6 +78,15 @@ describe("LazyContentData", function () {
     expect(resolveDataPartialSpy).toHaveBeenCalledWith("example.glb", 4);
   });
 
+  it("parses JSON with a UTF-8 BOM", async function () {
+    const resourceResolver = createTestResourceResolver();
+    spyOn(resourceResolver, "resolveData").and.resolveTo(
+      Buffer.from([0xef, 0xbb, 0xbf, ...Buffer.from('{"a":1}')])
+    );
+    const contentData = new LazyContentData("example.json", resourceResolver);
+    expect(await contentData.getParsedObject()).toEqual({ a: 1 });
+  });
+
   it("reads the data only once", async function () {
     const resourceResolver = createTestResourceResolver();
     const resolveDataSpy = spyOn(
