@@ -14,7 +14,7 @@ export class Quadtrees {
    * @returns The number of nodes
    */
   static computeNumberOfNodesForLevels(levels: number) {
-    return ((1 << (levels * 2)) - 1) / (4 - 1);
+    return (4 ** levels - 1) / 3;
   }
 
   /**
