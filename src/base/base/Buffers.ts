@@ -247,17 +247,17 @@ export class Buffers {
     if (Buffers.startsWith(buffer, [0xfe, 0xff])) {
       return "UTF-16 BE (FE FF)";
     }
+    if (Buffers.startsWith(buffer, [0xff, 0xfe, 0x00, 0x00])) {
+      return "UTF-32 LE (FF FE 00 00)";
+    }
     if (Buffers.startsWith(buffer, [0xff, 0xfe])) {
       return "UTF-16 LE (FF FE)";
     }
     if (Buffers.startsWith(buffer, [0xef, 0xbb, 0xbf])) {
       return "UTF-8 (EF BB BF)";
     }
-    if (Buffers.startsWith(buffer, [0x00, 0x00, 0xfe, 0xbf])) {
+    if (Buffers.startsWith(buffer, [0x00, 0x00, 0xfe, 0xff])) {
       return "UTF-32 BE (00 00 FE FF)";
-    }
-    if (Buffers.startsWith(buffer, [0xff, 0xfe, 0x00, 0x00])) {
-      return "UTF-32 LE (FF FE 00 00)";
     }
     return undefined;
   }
