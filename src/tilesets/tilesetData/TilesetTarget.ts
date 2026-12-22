@@ -15,8 +15,9 @@ export interface TilesetTarget {
    * @param overwrite - Whether output files should be overwritten
    * when they already exists
    *
-   * @throws {@link TilesetError} If the output is a file that already
+   * @throws {@link DeveloperError} If the output already
    * exists, and `overwrite` was not true.
+   * @throws {@link DataError} If the output cannot be opened
    */
   begin(fullOutputName: string, overwrite: boolean): Promise<void>;
 
@@ -25,14 +26,16 @@ export interface TilesetTarget {
    *
    * @param key - The key for the entry
    * @param content - The value for the entry
-   * @throws {@link TilesetError} If `begin` was not called yet
+   * @throws {@link DeveloperError} If `begin` was not called yet
+   * @throws {@link DataError} If the entry cannot be added
    */
   addEntry(key: string, content: Buffer): Promise<void>;
 
   /**
    * Finalize the creation of the tileset data.
    *
-   * @throws {@link TilesetError} If `begin` was not called yet
+   * @throws {@link DeveloperError} If `begin` was not called yet
+   * @throws {@link DataError} If the output cannot be finalized
    */
   end(): Promise<void>;
 }

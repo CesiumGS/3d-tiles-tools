@@ -19,7 +19,9 @@ export * from "./packages/TilesetSource3dtiles";
 export * from "./packages/TilesetSource3tz";
 export * from "./packages/TilesetTarget3dtiles";
 export * from "./packages/TilesetTarget3tz";
+export * from "./packages/CompressionMethod";
 export * from "./packages/ZipToPackage";
+export * from "./packages/Compression";
 
 export * from "./tileFormats/CompositeTileData";
 export * from "./tileFormats/Header";

@@ -1,4 +1,5 @@
 import { Database } from "better-sqlite3";
+import { Statement } from "better-sqlite3";
 
 /**
  * A simple type describing the structure of a database
@@ -44,7 +45,7 @@ export class TableStructureValidator {
   ): string | undefined {
     // Try to select (at most) one row from the table with the
     // name that is given in the TableStructure
-    let selection;
+    let selection: Statement;
     try {
       const sql = `SELECT * FROM ${tableStructure.name} LIMIT 1`;
       selection = db.prepare(sql);

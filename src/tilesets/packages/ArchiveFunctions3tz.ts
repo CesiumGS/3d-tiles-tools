@@ -1,7 +1,7 @@
 import fs from "fs";
 import crypto from "crypto";
 
-import { TilesetError } from "../tilesetData/TilesetError";
+import { DataError } from "../../base";
 
 import { IndexEntry } from "./IndexEntry";
 
@@ -41,7 +41,11 @@ export class ArchiveFunctions3tz {
     const buffer = Buffer.alloc(bytesToRead);
     const offset = stat.size - bytesToRead;
     const length = bytesToRead;
-    fs.readSync(fd, buffer, 0, length, offset);
+    try {
+      fs.readSync(fd, buffer, 0, length, offset);
+    } catch (error) {
+      throw new DataError(`${error}`);
+    }
 
     let start = 0,
       end = 0;
@@ -81,13 +85,13 @@ export class ArchiveFunctions3tz {
     // stored in the extra field
     if (comp_size === 0xffffffffn) {
       if (extra_size < 28) {
-        throw new TilesetError("No zip64 extras buffer found");
+        throw new DataError("No zip64 extras buffer found");
       }
       const extra_tag = buffer.readUInt16LE(extrasStartOffset + 0);
       if (
         extra_tag !== ArchiveFunctions3tz.ZIP64_EXTENDED_INFORMATION_EXTRA_SIG
       ) {
-        throw new TilesetError("No zip64 extras signature found");
+        throw new DataError("No zip64 extras signature found");
       }
 
       // According to the specification, the layout of the extras block is
@@ -119,7 +123,7 @@ export class ArchiveFunctions3tz {
       ArchiveFunctions3tz.ZIP_CENTRAL_DIRECTORY_STATIC_SIZE + filename_size
     );
     if (filename !== expectedFilename) {
-      throw new TilesetError(
+      throw new DataError(
         `Central Directory File Header filename was ${filename}, expected ${expectedFilename}`
       );
     }
@@ -142,13 +146,17 @@ export class ArchiveFunctions3tz {
     const localFileHeaderBuffer = Buffer.alloc(
       ArchiveFunctions3tz.ZIP_LOCAL_FILE_HEADER_STATIC_SIZE
     );
-    fs.readSync(
-      fd,
-      localFileHeaderBuffer,
-      0,
-      ArchiveFunctions3tz.ZIP_LOCAL_FILE_HEADER_STATIC_SIZE,
-      offset
-    );
+    try {
+      fs.readSync(
+        fd,
+        localFileHeaderBuffer,
+        0,
+        ArchiveFunctions3tz.ZIP_LOCAL_FILE_HEADER_STATIC_SIZE,
+        offset
+      );
+    } catch (error) {
+      throw new DataError(`${error}`);
+    }
 
     // Obtain the size information from the header that is
     // required for accessing the actual file data (Section 4.3.8)
@@ -165,19 +173,24 @@ export class ArchiveFunctions3tz {
           local_filename_size +
           local_extra_size
       );
-    fs.readSync(
-      fd,
-      localFileDataBuffer,
-      0,
-      local_comp_size,
-      localFileDataOffset
-    );
+    try {
+      fs.readSync(
+        fd,
+        localFileDataBuffer,
+        0,
+        local_comp_size,
+        localFileDataOffset
+      );
+    } catch (error) {
+      throw new DataError(`${error}`);
+    }
+
     return localFileDataBuffer;
   }
 
   private static parseIndexData(buffer: Buffer): IndexEntry[] {
     if (buffer.length % 24 !== 0) {
-      throw new TilesetError(`Bad index buffer length: ${buffer.length}`);
+      throw new DataError(`Bad index buffer length: ${buffer.length}`);
     }
     const numEntries = buffer.length / 24;
     const index: IndexEntry[] = [];
@@ -255,7 +268,7 @@ export class ArchiveFunctions3tz {
   ): ZipLocalFileHeader {
     const signature = buffer.readUInt32LE(0);
     if (signature !== 0x04034b50) {
-      throw new TilesetError(
+      throw new DataError(
         `Bad local file header signature: 0x${signature.toString(16)}`
       );
     }
@@ -270,14 +283,14 @@ export class ArchiveFunctions3tz {
       ArchiveFunctions3tz.ZIP_LOCAL_FILE_HEADER_STATIC_SIZE + filename_size
     );
     if (filename !== expectedFilename) {
-      throw new TilesetError(
+      throw new DataError(
         `Local File Header filename was ${filename}, expected ${expectedFilename}`
       );
     }
 
     const compressedSize = comp_size;
     if (compressedSize === 0) {
-      throw new TilesetError(
+      throw new DataError(
         "Zip Local File Headers must have non-zero file sizes set."
       );
     }
@@ -299,7 +312,12 @@ export class ArchiveFunctions3tz {
       ArchiveFunctions3tz.ZIP_LOCAL_FILE_HEADER_STATIC_SIZE + path.length;
     const headerBuffer = Buffer.alloc(headerSize);
     //console.log(`readZipLocalFileHeader path: ${path} headerSize: ${headerSize} offset: ${offset}`);
-    fs.readSync(fd, headerBuffer, 0, headerSize, offset);
+    try {
+      fs.readSync(fd, headerBuffer, 0, headerSize, offset);
+    } catch (error) {
+      throw new DataError(`${error}`);
+    }
+
     //console.log(`headerBuffer: ${result.buffer}`);
     const header = ArchiveFunctions3tz.parseLocalFileHeader(headerBuffer, path);
     //console.log(header);
@@ -314,11 +332,17 @@ export class ArchiveFunctions3tz {
   }
 
   static readZipIndex(fd: number): IndexEntry[] {
-    const stat = fs.fstatSync(fd);
+    let stat: fs.Stats;
+    try {
+      stat = fs.fstatSync(fd);
+    } catch (error) {
+      throw new DataError(`${error}`);
+    }
+
     const centralDirectoryEntryData =
       ArchiveFunctions3tz.getLastCentralDirectoryEntry(fd, stat);
     if (!centralDirectoryEntryData) {
-      throw new TilesetError("Could not read last central directory entry");
+      throw new DataError("Could not read last central directory entry");
     }
     const indexFileName = "@3dtilesIndex1@";
     const indexFileContents = ArchiveFunctions3tz.getFileContents(
@@ -334,7 +358,12 @@ export class ArchiveFunctions3tz {
     const headerSize =
       ArchiveFunctions3tz.ZIP_LOCAL_FILE_HEADER_STATIC_SIZE + 320;
     const headerBuffer = Buffer.alloc(headerSize);
-    fs.readSync(fd, headerBuffer, 0, headerSize, offset);
+    try {
+      fs.readSync(fd, headerBuffer, 0, headerSize, offset);
+    } catch (error) {
+      throw new DataError(`${error}`);
+    }
+
     const filename_size = headerBuffer.readUInt16LE(26);
     const filename = headerBuffer.toString(
       "utf8",
@@ -369,7 +398,17 @@ export class ArchiveFunctions3tz {
         BigInt(header.extra_size);
       const fileContentsBuffer = Buffer.alloc(header.comp_size);
       //console.log(`Fetching data at offset ${fileDataOffset} size: ${header.comp_size}`);
-      fs.readSync(fd, fileContentsBuffer, 0, header.comp_size, fileDataOffset);
+      try {
+        fs.readSync(
+          fd,
+          fileContentsBuffer,
+          0,
+          header.comp_size,
+          fileDataOffset
+        );
+      } catch (error) {
+        throw new DataError(`${error}`);
+      }
 
       return {
         compression_method: header.compression_method,

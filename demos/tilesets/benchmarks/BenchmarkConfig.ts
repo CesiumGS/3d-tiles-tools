@@ -16,4 +16,20 @@ export interface BenchmarkConfig {
    * The maximum size of each entry, exclusive
    */
   maxSize: number;
+
+  /**
+   * A value in [0, 1], describing the amount of randomness
+   * in each data blob.
+   */
+  randomAmount: number;
+
+  /**
+   * The compression method, as in the 'CompressionMethod' enum
+   */
+  compressionMethod: number;
+
+  /**
+   * The compression level, in [0, 9]
+   */
+  compressionLevel: number;
 }

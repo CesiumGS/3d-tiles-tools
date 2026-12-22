@@ -2,8 +2,10 @@ import fs from "fs";
 import path from "path";
 
 import { Paths } from "../../base";
+import { DataError } from "../../base";
+import { DeveloperError } from "../../base";
+
 import { TilesetTarget } from "./TilesetTarget";
-import { TilesetError } from "./TilesetError";
 
 /**
  * Implementation of a TilesetTarget that writes into
@@ -34,7 +36,7 @@ export class TilesetTargetFs implements TilesetTarget {
   /** {@inheritDoc TilesetTarget.begin} */
   async begin(fullOutputName: string, overwrite: boolean) {
     if (this.fullOutputName) {
-      throw new TilesetError("Target already opened");
+      throw new DeveloperError("Target already opened");
     }
     const extension = path.extname(fullOutputName);
     if (extension === "") {
@@ -44,29 +46,37 @@ export class TilesetTargetFs implements TilesetTarget {
     }
     this.overwrite = overwrite;
     if (!fs.existsSync(this.fullOutputName)) {
-      fs.mkdirSync(this.fullOutputName, { recursive: true });
+      try {
+        fs.mkdirSync(this.fullOutputName, { recursive: true });
+      } catch (error) {
+        throw new DataError(`${error}`);
+      }
     }
   }
 
   /** {@inheritDoc TilesetTarget.addEntry} */
   async addEntry(key: string, content: Buffer) {
     if (!this.fullOutputName) {
-      throw new TilesetError("Target is not opened. Call 'begin' first.");
+      throw new DeveloperError("Target is not opened. Call 'begin' first.");
     }
     const fullOutputFileName = path.join(this.fullOutputName, key);
     if (fs.existsSync(fullOutputFileName)) {
       if (!this.overwrite) {
-        throw new TilesetError("File already exists: " + fullOutputFileName);
+        throw new DeveloperError("File already exists: " + fullOutputFileName);
       }
     }
     Paths.ensureDirectoryExists(path.dirname(fullOutputFileName));
-    fs.writeFileSync(fullOutputFileName, content);
+    try {
+      fs.writeFileSync(fullOutputFileName, content);
+    } catch (error) {
+      throw new DataError(`${error}`);
+    }
   }
 
   /** {@inheritDoc TilesetTarget.end} */
   async end() {
     if (!this.fullOutputName) {
-      throw new TilesetError("Target is not opened. Call 'begin' first.");
+      throw new DeveloperError("Target is not opened. Call 'begin' first.");
     }
     this.fullOutputName = undefined;
     this.overwrite = false;

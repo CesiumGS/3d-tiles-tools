@@ -2,10 +2,12 @@ import path from "path";
 
 import { TilesetTarget3tz } from "../packages/TilesetTarget3tz";
 import { TilesetTarget3dtiles } from "../packages/TilesetTarget3dtiles";
+import { Compression } from "../packages/Compression";
 
 import { TilesetTarget } from "./TilesetTarget";
 import { TilesetError } from "./TilesetError";
 import { TilesetTargetFs } from "./TilesetTargetFs";
+import { TilesetTargetWrapper } from "./TilesetTargetWrapper";
 
 import { Loggers } from "../../base";
 const logger = Loggers.get("tilesetData");
@@ -16,6 +18,44 @@ const logger = Loggers.get("tilesetData");
  * @internal
  */
 export class TilesetTargets {
+  /**
+   * Create a tileset target that delegates to the given one,
+   * but compresses each entry with GZIP.
+   *
+   * @param tilesetTarget - The delegate
+   * @param level - The compression level in [0,9], default: 6
+   * @returns The resulting target
+   */
+  static createGzip(
+    tilesetTarget: TilesetTarget,
+    level: number
+  ): TilesetTarget {
+    const compression = async (buffer: Buffer) => {
+      return Compression.compressGzip(buffer, level);
+    };
+    const result = new TilesetTargetWrapper(tilesetTarget, compression);
+    return result;
+  }
+
+  /**
+   * Create a tileset target that delegates to the given one,
+   * but compresses each entry with ZSTD (ZStandard).
+   *
+   * @param tilesetTarget - The delegate
+   * @param level - The compression level in [0,9], default: 3
+   * @returns The resulting target
+   */
+  static createZstd(
+    tilesetTarget: TilesetTarget,
+    level: number
+  ): TilesetTarget {
+    const compression = async (buffer: Buffer) => {
+      return Compression.compressZstd(buffer, level);
+    };
+    const result = new TilesetTargetWrapper(tilesetTarget, compression);
+    return result;
+  }
+
   /**
    * Create a tileset target for the given name, and prepare
    * it to accept entries.

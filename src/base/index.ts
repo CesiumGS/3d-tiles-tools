@@ -27,6 +27,7 @@ export * from "./io/ResourceResolvers";
 export * from "./io/UnzippingResourceResolver";
 
 export * from "./logging/Loggers";
+export * from "./logging/LogMessages";
 
 export * from "./spatial/MortonOrder";
 export * from "./spatial/OctreeCoordinates";
