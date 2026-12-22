@@ -41,6 +41,18 @@ export class TilesetSource3tz implements TilesetSource {
     this.zipIndex = undefined;
   }
 
+  /**
+   * An internal function to access the ZIP index for validation.
+   *
+   * This is only used by the 3D Tiles Validator. Other clients
+   * should never call this function.
+   *
+   * @returns The ZIP index
+   */
+  getZipIndex(): IndexEntry[] | undefined {
+    return this.zipIndex;
+  }
+
   /** {@inheritDoc TilesetSource.open} */
   async open(fullInputName: string) {
     if (defined(this.fd)) {
